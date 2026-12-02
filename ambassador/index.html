@@ -16,7 +16,7 @@
 body{background:var(--navy);color:var(--ink);font-family:BLSans,Arial,sans-serif;line-height:1.55;min-height:100vh;padding:max(16px,env(safe-area-inset-top)) 16px 40px}
 h1,h2,h3{font-family:BLSerif,Georgia,serif;line-height:1.15}
 .w{max-width:620px;margin:0 auto}
-.top{display:flex;align-items:center;gap:10px;margin:6px 0 18px}.top img{width:34px;height:auto}.top b{font-family:BLSerif,Georgia,serif;font-size:18px}.top span{color:var(--gold2);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.top{display:flex;align-items:center;gap:11px;margin:6px 0 18px}.top img{width:46px;height:auto}.top .blwm{font-size:24px}.top .blw-b{color:#f3f4f6}.top .blw-a{color:var(--gold2)}.top .seal{margin-left:auto;border:1px solid var(--gold);border-radius:999px;padding:3px 9px;color:var(--gold2);font-size:10px;letter-spacing:.18em;text-transform:uppercase}@media (max-width:359px){.top img{width:38px}.top .blwm{font-size:19px}.top .seal{letter-spacing:.08em}}
 .card{background:var(--navy2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 12px}
 .letter{border-color:var(--gold);background:linear-gradient(180deg,#10224a,#0d1c3d)}.letter p{white-space:pre-wrap;font-size:16px;margin:8px 0}
 .tag{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
@@ -71,7 +71,7 @@ body:has(#login:not(.hide)) .top{display:none}
 </head>
 <body>
 <div class="w">
-  <div class="top"><img src="../img/britland-shield.svg" alt="" width="34" height="40"><div><b>Britland Academy</b><br><span>Ambassador</span></div></div>
+  <div class="top"><img src="../img/britland-shield.svg" alt="" width="46" height="55"><span class="blwm" role="img" aria-label="Britland Academy"><b class="blw-b"><svg aria-hidden="true" focusable="false"><use href="../img/britland-wordmark.svg#bl-britland"/></svg></b><i class="blw-a"><svg aria-hidden="true" focusable="false"><use href="../img/britland-wordmark.svg#bl-academy"/></svg></i></span><span class="seal">Ambassador</span></div>
 
   <section id="login" class="hide">
     <div class="logo"><img src="../img/britland-shield.svg" alt="" width="84" height="100"><span class="blwm blwm-c" role="img" aria-label="Britland Academy"><b class="blw-b"><svg aria-hidden="true" focusable="false"><use href="../img/britland-wordmark.svg#bl-britland"/></svg></b><i class="blw-a"><svg aria-hidden="true" focusable="false"><use href="../img/britland-wordmark.svg#bl-academy"/></svg></i></span></div>
