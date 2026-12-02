@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Britland Ambassador</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon-32.png"><link rel="icon" type="image/svg+xml" href="../img/britland-shield.svg">
+<style>
+@font-face{font-family:BLSerif;src:url(../app/js/fonts/bl-serif.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:BLSans;src:url(../app/js/fonts/bl-sans.woff) format("woff");font-weight:500;font-display:swap}
+:root{--navy:#0b1733;--navy2:#10224a;--line:#27407a;--gold:#c9a13b;--gold2:#e4c06a;--ink:#f2f5fa;--mut:#c3cde2;--ok:#7fd49a;--bad:#ff9a9a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--navy);color:var(--ink);font-family:BLSans,Arial,sans-serif;line-height:1.55;min-height:100vh;padding:max(16px,env(safe-area-inset-top)) 16px 40px}
+h1,h2,h3{font-family:BLSerif,Georgia,serif;line-height:1.15}
+.w{max-width:620px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;margin:6px 0 18px}.top img{width:34px;height:auto}.top b{font-family:BLSerif,Georgia,serif;font-size:18px}.top span{color:var(--gold2);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.card{background:var(--navy2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 12px}
+.letter{border-color:var(--gold);background:linear-gradient(180deg,#10224a,#0d1c3d)}.letter p{white-space:pre-wrap;font-size:16px;margin:8px 0}
+.tag{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 20px;border-radius:999px;border:0;background:var(--gold);color:#1a1405;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.g{background:transparent;color:#fff;border:1px solid var(--gold2)}.btn:active{transform:translateY(2px)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px}.tabs button{flex:none}
+.code{display:inline-block;border:2px dashed var(--gold);border-radius:12px;padding:6px 18px;font-size:28px;letter-spacing:4px;color:var(--gold2);font-family:BLSerif,Georgia,serif;margin:8px 0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}.m{background:var(--navy2);border:1px solid var(--line);border-radius:14px;padding:12px}.m small{color:var(--mut);display:block;font-size:12px}.m b{font-size:24px;font-family:BLSerif,Georgia,serif}
+.r{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:9px 0;font-size:15px}.r small{color:var(--mut)}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}input,select{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#0b1733;color:#fff;font:inherit;font-size:16px;padding:8px 12px}
+.msg{min-height:20px;margin-top:8px;font-size:14px}.ok{color:var(--ok)}.bad{color:var(--bad)}.hint{color:var(--mut);font-size:13px}
+.ov{position:fixed;inset:0;background:rgba(5,10,25,.75);display:flex;align-items:center;justify-content:center;padding:18px;z-index:9}.dlg{background:var(--navy2);border:1px solid var(--gold);border-radius:18px;padding:18px;max-width:420px;width:100%}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top"><img src="../img/britland-shield.svg" alt="" width="34" height="40"><div><b>Britland Academy</b><br><span>Ambassador</span></div></div>
+
+  <section id="login" class="card hide">
+    <h1 style="font-size:24px;margin-bottom:6px">Entrar</h1>
+    <p class="hint">Use o mesmo e-mail e senha do app da Britland, ou a senha que você criou pelo convite.</p>
+    <label for="em">E-mail</label><input id="em" type="email" autocomplete="username" inputmode="email">
+    <label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="go" type="button">Entrar</button><button class="btn g" id="rs" type="button">Esqueci a senha</button></div>
+    <p class="msg" id="lm" aria-live="polite"></p>
+  </section>
+
+  <section id="app" class="hide">
+    <div class="card letter"><span class="tag" id="lvl">Ambassador</span><h2 id="hi" style="font-size:26px;margin:4px 0"></h2><p id="letter" class="hint">Escrevendo a sua carta…</p></div>
+    <div class="tabs" role="tablist">
+      <button class="btn" data-t="ini" type="button">Início</button><button class="btn g" data-t="ind" type="button">Indicados</button><button class="btn g" data-t="cre" type="button">Crédito</button><button class="btn g" data-t="con" type="button">Conta</button>
+    </div>
+
+    <div id="t-ini">
+      <div class="card" style="text-align:center"><span class="tag">Seu código de convite</span><br><span class="code" id="code"></span>
+        <p class="hint">Quem receber o seu convite ganha 10% na 1ª mensalidade. Você ganha uma mensalidade inteira quando a 2ª for paga.</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px"><button class="btn" id="cp" type="button">Copiar link</button><button class="btn g" id="sh" type="button">Enviar convite</button></div></div>
+      <div class="g2"><div class="m"><small>Indicados</small><b id="n1">0</b></div><div class="m"><small>Crédito disponível</small><b id="n2">0</b></div></div>
+      <div class="card"><b>Já indicou alguém antes?</b><p class="hint" style="margin:4px 0 10px">Conte quem foi. Se a pessoa ainda estuda na Britland, o professor confirma e o seu crédito entra.</p><button class="btn" id="cl" type="button">Reivindicar indicações</button></div>
+    </div>
+
+    <div id="t-ind" class="hide"><div class="card" id="refs"></div></div>
+    <div id="t-cre" class="hide"><div class="card"><div class="r"><span>Disponível para receber</span><b id="c1"></b></div><div class="r"><span>Já recebido</span><b id="c2"></b></div><p class="hint" style="margin-top:8px">O crédito é o valor da 2ª mensalidade do indicado, convertido para a sua moeda, e é liberado quando ela é paga.</p></div></div>
+    <div id="t-con" class="hide"><div class="card"><b>Onde você quer receber</b><p class="hint" id="chint"></p>
+      <label for="ph">Nome do titular</label><input id="ph"><label for="pa" id="pal">Conta</label><input id="pa" autocomplete="off"><label for="px" id="pxl">Dado extra</label><input id="px" autocomplete="off">
+      <button class="btn" id="sv" type="button" style="margin-top:14px">Salvar</button><p class="msg" id="sm" aria-live="polite"></p>
+      <p class="hint">Se você também é aluno, pode pedir ao professor para abater o valor na sua mensalidade.</p></div></div>
+    <p style="text-align:center;margin-top:18px"><button class="btn g" id="out" type="button">Sair</button></p>
+  </section>
+</div>
+<div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true"><h3 style="margin-bottom:6px">Reivindicar indicações</h3><p class="hint">Qual é o nome do aluno que você indicou? Pode ser um de cada vez.</p>
+  <label for="cn">Nome do aluno indicado</label><input id="cn"><label for="cnn">Observação (opcional)</label><input id="cnn" placeholder="Ex.: indiquei em 2023">
+  <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="cs" type="button">Enviar</button><button class="btn g" id="cx" type="button">Cancelar</button></div><p class="msg" id="cm"></p></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+var SB='https://isrvmwebubjcvzxkorpf.supabase.co',KEY='sb_publishable_cIRcz6EVh4m_rfv_e5hrEg_1-4Y92FL';
+var sb=supabase.createClient(SB,KEY),$=function(i){return document.getElementById(i)},ME=null;
+var SYM={BRL:'R$ ',EUR:'€',GBP:'£',USD:'US$ '};
+function money(v,c){return (SYM[c]||'')+(Math.round((v||0)*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:2})}
+var ST={pending:'aguardando o professor',active:'matriculado, aguardando a 2ª mensalidade',credit_ready:'crédito liberado',paid:'crédito pago',rejected:'não confirmado'};
+function tab(t){['ini','ind','cre','con'].forEach(function(k){$('t-'+k).classList.toggle('hide',k!==t)});document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('g',b.dataset.t!==t)})}
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});
+function fallbackLetter(m){var n=m.n_total,rel={'aluno':'aluno','ex-aluno':'ex-aluno','amigo':'amigo do professor'}[m.relation]||'amigo';return m.name.split(' ')[0]+', quando a pandemia chegou ao Brasil em março de 2020, o Professor Paulo acreditou que ensinar idiomas podia continuar de outro jeito. Em novembro de 2021 nasceu a Britland Academy. Foram pessoas como você, '+rel+' da escola, que acreditaram desde o início e fizeram tudo isso crescer. '+(n?'Você já indicou '+n+(n>1?' pessoas':' pessoa')+'. ':'')+'Você é parte da razão de a Britland existir. Obrigado.\n\nProf. Paulo Cruz'}
+function draw(m){
+  ME=m;$('login').classList.add('hide');$('app').classList.remove('hide');
+  $('hi').textContent='Olá, '+m.name.split(' ')[0];$('code').textContent=m.code;$('n1').textContent=m.n_total;$('n2').textContent=money(m.credit_ready,m.currency);
+  $('c1').textContent=money(m.credit_ready,m.currency);$('c2').textContent=money(m.credit_paid,m.currency);
+  var d=$('refs');d.textContent='';if(!m.refs.length)d.innerHTML='<p class="hint">Nenhuma indicação ainda. Compartilhe o seu código ou reivindique indicações antigas na aba Início.</p>';
+  m.refs.forEach(function(r){var x=document.createElement('div');x.className='r';var a=document.createElement('span');a.textContent=r.name;var s=document.createElement('small');s.textContent=(ST[r.status]||r.status)+(r.credit?' · '+money(r.credit,r.cur):'');x.append(a,s);d.append(x)});
+  var F={BRL:['Chave Pix','Chave Pix (CPF, e-mail ou telefone)','Banco (opcional)'],EUR:['IBAN','IBAN','BIC (opcional)'],GBP:['Número da conta','Número da conta (8 dígitos)','Sort code'],USD:['Número da conta','Número da conta','Routing number']}[m.currency]||['Conta','Conta','Extra'];
+  $('pal').textContent=F[1];$('pxl').textContent=F[2];$('chint').textContent='Você recebe em '+m.currency+', a moeda que o professor definiu para você.';
+  var p=m.payout||{};$('ph').value=p.holder||'';$('pa').value=p.account||'';$('px').value=p.extra||'';
+  $('lvl').textContent=m.n_total>=5?'Ambassador Ouro':m.n_total>=2?'Ambassador Prata':m.n_total>=1?'Ambassador':'Fundador da comunidade';
+  $('letter').textContent=fallbackLetter(m);
+  sb.functions.invoke('ambassador-letter').then(function(r){if(r&&r.data&&r.data.text){$('letter').textContent=r.data.text;if(r.data.level)$('lvl').textContent='Ambassador '+r.data.level}}).catch(function(){});
+}
+function load(){sb.rpc('ambassador_me').then(function(r){if(r.data&&r.data.ok)draw(r.data);else{$('app').classList.add('hide');$('login').classList.remove('hide');$('lm').className='msg bad';$('lm').textContent=r.error?'Não consegui carregar.':'Esta conta ainda não é Ambassador. Peça o seu convite ao professor.'}})}
+sb.auth.getSession().then(function(r){if(r.data.session)load();else $('login').classList.remove('hide')});
+$('go').onclick=function(){$('lm').textContent='';sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value}).then(function(r){if(r.error){$('lm').className='msg bad';$('lm').textContent='E-mail ou senha incorretos.'}else load()})};
+$('rs').onclick=function(){var e=$('em').value.trim();if(!e){$('lm').className='msg bad';$('lm').textContent='Digite o seu e-mail acima.';return}sb.auth.resetPasswordForEmail(e,{redirectTo:location.href}).then(function(){$('lm').className='msg ok';$('lm').textContent='Se o e-mail existir, enviamos um link para criar a senha.'})};
+$('out').onclick=function(){sb.auth.signOut().then(function(){location.reload()})};
+function link(){return 'https://britlandacademy.co.uk/?ref='+encodeURIComponent(ME.code)}
+$('cp').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(link()):Promise.reject()).then(function(){$('cp').textContent='Link copiado'},function(){$('cp').textContent=link()})};
+$('sh').onclick=function(){var t='Tem um presente da Britland Academy para você: 10% de desconto na 1ª mensalidade. Abra o convite: '+link();if(navigator.share)navigator.share({text:t}).catch(function(){});else window.open('https://wa.me/?text='+encodeURIComponent(t))};
+$('cl').onclick=function(){$('cn').value='';$('cnn').value='';$('cm').textContent='';$('ov').classList.remove('hide')};$('cx').onclick=function(){$('ov').classList.add('hide')};
+$('cs').onclick=function(){var n=$('cn').value.trim();if(n.length<2){$('cm').className='msg bad';$('cm').textContent='Digite o nome do aluno.';return}
+  sb.rpc('ambassador_claim',{p_name:n,p_note:$('cnn').value.trim()||null}).then(function(r){if(r.error){$('cm').className='msg bad';$('cm').textContent='Não consegui enviar.';return}$('cm').className='msg ok';$('cm').textContent='Enviado. O professor vai confirmar.';setTimeout(function(){$('ov').classList.add('hide');load();tab('ind')},900)})};
+$('sv').onclick=function(){sb.rpc('ambassador_save_payout',{p:{method:ME.currency,holder:$('ph').value.trim(),account:$('pa').value.trim(),extra:$('px').value.trim()}}).then(function(r){$('sm').className='msg '+(r.error?'bad':'ok');$('sm').textContent=r.error?'Não consegui salvar.':'Dados salvos.'})};
+})();
+</script>
+</body>
+</html>
