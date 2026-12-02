@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../favicon-32.png"><link rel="icon" type="image/svg+xml" href="../img/britland-shield.svg">
+<link rel="stylesheet" href="../brandmark.css">
+<link rel="stylesheet" href="../app/js/fonts.css">
 <style>
 @font-face{font-family:BLSerif;src:url(../app/js/fonts/bl-serif.woff) format("woff");font-weight:700;font-display:swap}
 @font-face{font-family:BLSans;src:url(../app/js/fonts/bl-sans.woff) format("woff");font-weight:500;font-display:swap}
@@ -28,18 +30,44 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}input,sele
 .msg{min-height:20px;margin-top:8px;font-size:14px}.ok{color:var(--ok)}.bad{color:var(--bad)}.hint{color:var(--mut);font-size:13px}
 .ov{position:fixed;inset:0;background:rgba(5,10,25,.75);display:flex;align-items:center;justify-content:center;padding:18px;z-index:9}.dlg{background:var(--navy2);border:1px solid var(--gold);border-radius:18px;padding:18px;max-width:420px;width:100%}
 .hide{display:none!important}
+/* tela de login (padrao escuro do app); o resto da area segue como estava */
+body:has(#login:not(.hide)){background:#0f1115;display:flex;align-items:center;justify-content:center;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+body:has(#login:not(.hide)) .w{width:100%;max-width:380px}
+body:has(#login:not(.hide)) .top{display:none}
+#login{font-family:FreeSet,Arial,sans-serif;color:#f3f4f6;text-align:center}
+#login .logo{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:28px}
+#login .logo img{width:84px;height:auto}
+#login .logo .blwm{font-size:40px;align-items:flex-start}
+#login .blw-b{color:#fff}#login .blw-a{color:#f5c542}
+#login h1{font-family:FreeSet,Arial,sans-serif;font-weight:700;font-size:24px;margin-bottom:6px}
+#login .sub{color:#a3aab7;font-size:15px;margin-bottom:12px}
+#login label{text-align:left;color:#a3aab7;font-size:13px;margin:14px 0 6px}
+#login .fld{position:relative}
+#login .fld svg{position:absolute;left:15px;top:50%;width:19px;height:19px;margin-top:-9.5px;fill:none;stroke:#a3aab7;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#login input{min-height:50px;border-radius:14px;border:1px solid #2a2f3a;background:#181b22;color:#f3f4f6;padding:10px 14px 10px 44px}
+#login input::placeholder{color:#a3aab7;opacity:.7}
+#login input:focus{outline:none;border-color:#f5c542}
+#login input:-webkit-autofill{-webkit-text-fill-color:#f3f4f6;-webkit-box-shadow:0 0 0 40px #181b22 inset;caret-color:#f3f4f6}
+#login #go{width:100%;min-height:50px;margin-top:22px;background:#f5c542;color:#0f1115;font-size:16px}
+#login #rs{display:inline-block;min-height:44px;margin-top:10px;padding:8px 12px;background:none;border:0;color:#f5c542;font:inherit;font-size:14px;cursor:pointer}
+#login #rs:hover{text-decoration:underline}
+#login #go:focus-visible,#login #rs:focus-visible{outline:2px solid #f3f4f6;outline-offset:2px;border-radius:999px}
 </style>
 </head>
 <body>
 <div class="w">
   <div class="top"><img src="../img/britland-shield.svg" alt="" width="34" height="40"><div><b>Britland Academy</b><br><span>Ambassador</span></div></div>
 
-  <section id="login" class="card hide">
-    <h1 style="font-size:24px;margin-bottom:6px">Entrar</h1>
-    <p class="hint">Use o mesmo e-mail e senha do app da Britland, ou a senha que você criou pelo convite.</p>
-    <label for="em">E-mail</label><input id="em" type="email" autocomplete="username" inputmode="email">
-    <label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password">
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="go" type="button">Entrar</button><button class="btn g" id="rs" type="button">Esqueci a senha</button></div>
+  <section id="login" class="hide">
+    <div class="logo"><img src="../img/britland-shield.svg" alt="" width="84" height="100"><span class="blwm blwm-c" role="img" aria-label="Britland Academy"><b class="blw-b"><svg aria-hidden="true" focusable="false"><use href="../img/britland-wordmark.svg#bl-britland"/></svg></b><i class="blw-a"><svg aria-hidden="true" focusable="false"><use href="../img/britland-wordmark.svg#bl-academy"/></svg></i></span></div>
+    <h1>Área Ambassador</h1>
+    <p class="sub">Entre para ver seu código e suas indicações.</p>
+    <label for="em">E-mail</label>
+    <div class="fld"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><input id="em" type="email" autocomplete="username" inputmode="email" placeholder="nome@email.com"></div>
+    <label for="pw">Senha</label>
+    <div class="fld"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="pw" type="password" autocomplete="current-password"></div>
+    <button class="btn" id="go" type="button">Entrar</button>
+    <button id="rs" type="button">Esqueci minha senha</button>
     <p class="msg" id="lm" aria-live="polite"></p>
   </section>
 
