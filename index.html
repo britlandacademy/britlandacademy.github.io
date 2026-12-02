@@ -104,7 +104,20 @@ a{color:inherit}
 .bcard{background:rgba(16,34,74,.85);border:1px solid var(--line);border-radius:24px;padding:26px 20px;transition:transform .3s,border-color .3s;will-change:transform}
 .bcard:hover{border-color:var(--gold)}
 .bcard em.ic{width:56px;height:56px;border-radius:16px;background:#1B3470;color:var(--gold2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-style:normal}.bcard em.ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.bcard h3{font-size:21px;color:var(--gold2);margin-bottom:6px}.bcard p{font-size:15px;color:var(--mut)}
-.mq{margin-top:46px;white-space:nowrap;overflow:hidden}.mq div{display:inline-block;will-change:transform;font:700 clamp(22px,3.4vw,38px) BLSerif,Georgia,serif;color:rgba(228,192,106,.55)}.mq span{margin:0 26px}.mq span::after{content:"★";margin-left:52px;color:rgba(255,255,255,.35)}
+.biz{padding-bottom:clamp(24px,3vw,40px)}
+.bfr{position:relative;max-width:1080px;margin:44px auto 0;text-align:center}
+.bfr h3{font-size:clamp(15px,1.8vw,17px);font-weight:400;color:var(--mut);margin-bottom:16px}
+.bpl{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;position:relative;z-index:1}
+.bp{background:rgba(16,34,74,.85);border:1px solid var(--line);border-radius:999px;padding:11px 22px;opacity:0;transition:transform .3s,border-color .3s,background-color .3s}
+.bp b{display:block;font:700 clamp(16px,1.9vw,19px) BLSerif,Georgia,serif;color:var(--gold2)}.bp span{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.bp:hover{transform:scale(1.05);border-color:var(--gold)}
+.bfr.in2 .bp{opacity:1;animation:bpop .7s cubic-bezier(.2,1.4,.4,1) backwards,bspot 10s ease-in-out infinite;animation-delay:calc(var(--i)*.14s),calc(1.4s + var(--i)*2s)}
+@keyframes bpop{0%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
+@keyframes bspot{0%,22%,100%{border-color:var(--line);background-color:rgba(16,34,74,.85)}4%,16%{border-color:var(--gold2);background-color:#162d5e;transform:scale(1.06)}}
+.bdot{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold2);opacity:0;animation:btw 3.2s ease-in-out infinite}
+@keyframes btw{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:.9;transform:scale(1.3)}}
+.rm .bp,.lite .bp{opacity:1;transform:none}.rm .bfr .bp,.lite .bfr .bp{animation:none!important}.rm .bdot,.lite .bdot{display:none}
+.lite .bfr .bp{opacity:0;transition:opacity .8s,transform .3s,border-color .3s}.lite .bfr.in2 .bp{opacity:1}
 /* ---------- método ---------- */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;max-width:1080px;margin:0 auto}
 .step{position:relative;background:var(--navy2);border:1px solid var(--line);border-radius:24px;padding:26px 20px;overflow:hidden;transition:transform .3s,border-color .3s}
@@ -216,10 +229,10 @@ footer{padding:26px 16px calc(26px + env(safe-area-inset-bottom,0px));text-align
     <div class="bcard rv d2" data-sp="42"><em class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4M7 12l3-3 3 2 4-4"/></svg></em><h3>Apresentações</h3><p>Apresente ideias e resultados com segurança.</p></div>
     <div class="bcard rv d3" data-sp="56"><em class="ic"><svg viewBox="0 0 24 24"><path d="M3 12.5l4-1.5 3 2 4-2 3.5 1.5M7 11l3-4 3.5 1.5M14 9l3-2M3 12.5l5 5.5 3-1.5 2 2 4-3 4-4"/></svg></em><h3>Negociação</h3><p>Argumente, proponha e feche bons acordos.</p></div>
   </div>
-  <p class="ctr rv" style="margin-top:34px;font-size:clamp(17px,2.2vw,22px)">Business English em aulas individuais, a partir de <b style="color:var(--gold2);font:700 1.5em BLSerif,Georgia,serif">€150</b>/mês</p><div class="mq"><div id="mq"><span>Let's schedule a meeting</span><span>Could you send me the report?</span><span>I'd like to propose a new plan</span><span>Thank you for your time</span><span>Let's close the deal</span><span>Let's schedule a meeting</span><span>Could you send me the report?</span></div></div>
+  <p class="ctr rv" style="margin-top:34px;font-size:clamp(17px,2.2vw,22px)">Business English em aulas individuais, a partir de <b style="color:var(--gold2);font:700 1.5em BLSerif,Georgia,serif">€150</b>/mês</p><div class="bfr rv"><h3>Frases que você vai usar no trabalho</h3><div class="bpl"><div class="bp" style="--i:0"><b>Let&#39;s schedule a meeting</b><span>Vamos marcar uma reunião</span></div><div class="bp" style="--i:1"><b>Could you send me the report?</b><span>Você poderia me enviar o relatório?</span></div><div class="bp" style="--i:2"><b>I&#39;d like to propose a new plan</b><span>Gostaria de propor um novo plano</span></div><div class="bp" style="--i:3"><b>Thank you for your time</b><span>Obrigado pelo seu tempo</span></div><div class="bp" style="--i:4"><b>Let&#39;s close the deal</b><span>Vamos fechar o negócio</span></div></div><i class="bdot" style="left:6%;top:14%"></i><i class="bdot" style="left:94%;top:26%;animation-delay:1s"></i><i class="bdot" style="left:28%;top:96%;animation-delay:2s"></i><i class="bdot" style="left:72%;top:90%;animation-delay:.6s"></i></div>
 </div></section>
 
-<section class="sec" id="metodo" style="background:linear-gradient(180deg,#091127,#0b1733)"><div class="in">
+<section class="sec" id="metodo" style="background:linear-gradient(180deg,#091127,#0b1733);padding-top:clamp(40px,5vw,64px)"><div class="in">
   <h2 class="t rv">Você fala desde a primeira aula</h2>
   <p class="sub rv d1">Menos teoria, mais prática, com um professor ao seu lado em cada etapa.</p>
   <div class="steps">
@@ -271,7 +284,7 @@ var NUM='5511914881274',INSTAGRAM='https://www.instagram.com/britlandacademy/';
 var MSG={msg:'Olá! Quero fazer a semana experimental (2 aulas grátis) na Britland Academy.',msgvip:'Olá! Quero a semana experimental (2 aulas grátis) no plano VIP da Britland Academy.',msgg:'Olá! Quero a semana experimental (2 aulas grátis) no plano em grupo da Britland Academy.',msgi:'Olá! Quero a semana experimental (2 aulas grátis) no plano Intensivo da Britland Academy.'};
 [].forEach.call(document.querySelectorAll('.wa'),function(a){a.href='https://wa.me/'+NUM+'?text='+encodeURIComponent(MSG[a.dataset.m||'msg']);a.target='_blank';a.rel='noopener';});
 if(INSTAGRAM){var ig=document.getElementById('ig');ig.href=INSTAGRAM;ig.hidden=false;}
-var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;if(RM)document.documentElement.classList.add('rm');
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;if(RM)document.documentElement.classList.add('rm');if((navigator.deviceMemory&&navigator.deviceMemory<=3)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||(navigator.connection&&navigator.connection.saveData))document.documentElement.classList.add('lite');
 var $=function(s,r){return (r||document).querySelector(s)},clamp=function(v,a,b){return Math.max(a||0,Math.min(b==null?1:b,v))};
 /* ---- bandeiras ---- */
 var SV={uk:'<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 60 30"><clipPath id="s"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#s)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>',es:'<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 60 30"><rect width="60" height="30" fill="#AA151B"/><rect y="7.5" width="60" height="15" fill="#F1BF00"/></svg>'};
@@ -344,7 +357,6 @@ function frame(ts){
   var biz=$('#business').getBoundingClientRect();var bp=clamp(1-biz.top/(vh+biz.height));
   $('#business').style.setProperty('--gy',(bp*-120)+'px');
   [].forEach.call(document.querySelectorAll('.bcard'),function(c){c.style.translate='0 '+(-(bp-.5)*(+c.dataset.sp))+'px';});
-  $('#mq').style.transform='translateX('+(-bp*900)+'px)';
   var ap=$('#app').getBoundingClientRect();var pp=clamp(1-ap.top/(vh+ap.height));
   [].forEach.call(document.querySelectorAll('.phone'),function(f){var d=+f.dataset.ph;f.style.transform='translateY('+((.5-pp)*(d===0?60:-70*(d||1)))+'px) rotateY('+(d*(14-pp*20))+'deg) rotateZ('+(d*-3)+'deg)';});
   /* bandeiras */
