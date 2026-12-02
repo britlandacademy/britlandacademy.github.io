@@ -51,7 +51,22 @@ body:has(#login:not(.hide)) .top{display:none}
 #login #go{width:100%;min-height:50px;margin-top:22px;background:#f5c542;color:#0f1115;font-size:16px}
 #login #rs{display:inline-block;min-height:44px;margin-top:10px;padding:8px 12px;background:none;border:0;color:#f5c542;font:inherit;font-size:14px;cursor:pointer}
 #login #rs:hover{text-decoration:underline}
-#login #go:focus-visible,#login #rs:focus-visible{outline:2px solid #f3f4f6;outline-offset:2px;border-radius:999px}
+#login #send{width:100%;min-height:50px;margin-top:22px;background:#f5c542;color:#0f1115;font-size:16px}
+#login .btn:disabled{opacity:.6;cursor:default}
+#login .lnk{display:inline-block;min-height:40px;margin-top:6px;padding:8px 12px;background:none;border:0;color:#a3aab7;font:inherit;font-size:14px;cursor:pointer}
+#login .lnk:hover{text-decoration:underline}
+#login .lnk.on{color:#f5c542}
+#login .lnk:disabled{cursor:default;text-decoration:none}
+#login .to{display:block;color:#f3f4f6;font-weight:700;overflow-wrap:anywhere}
+#login .code6{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0 12px}
+#login .code6 span{display:flex;align-items:center;justify-content:center;height:56px;border-radius:12px;border:1px solid #2a2f3a;background:#181b22;font-size:24px;font-weight:700}
+#login .code6.focus span.cur{border-color:#f5c542}
+#login .code6 input{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;color:transparent;caret-color:transparent;font-size:16px}
+#login .code6 input::selection{background:transparent}
+#login .code6 input:-webkit-autofill{-webkit-text-fill-color:transparent;transition:background-color 100000s}
+#login .note{color:#a3aab7;font-size:13px}
+#login #open{width:100%;min-height:50px;margin:16px 0 8px;background:transparent;border:1px solid #f5c542;color:#f5c542;font-size:16px}
+#login button:focus-visible{outline:2px solid #f3f4f6;outline-offset:2px;border-radius:999px}
 </style>
 </head>
 <body>
@@ -61,13 +76,27 @@ body:has(#login:not(.hide)) .top{display:none}
   <section id="login" class="hide">
     <div class="logo"><img src="../img/britland-shield.svg" alt="" width="84" height="100"><span class="blwm blwm-c" role="img" aria-label="Britland Academy"><b class="blw-b"><svg aria-hidden="true" focusable="false"><use href="../img/britland-wordmark.svg#bl-britland"/></svg></b><i class="blw-a"><svg aria-hidden="true" focusable="false"><use href="../img/britland-wordmark.svg#bl-academy"/></svg></i></span></div>
     <h1>Área Ambassador</h1>
-    <p class="sub">Entre para ver seu código e suas indicações.</p>
-    <label for="em">E-mail</label>
-    <div class="fld"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><input id="em" type="email" autocomplete="username" inputmode="email" placeholder="nome@email.com"></div>
-    <label for="pw">Senha</label>
-    <div class="fld"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="pw" type="password" autocomplete="current-password"></div>
-    <button class="btn" id="go" type="button">Entrar</button>
-    <button id="rs" type="button">Esqueci minha senha</button>
+    <div id="s1">
+      <p class="sub" id="s1t">Digite seu e-mail e enviamos um código para você entrar. Sem senha.</p>
+      <label for="em">E-mail</label>
+      <div class="fld"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><input id="em" type="email" autocomplete="username" inputmode="email" placeholder="nome@email.com"></div>
+      <div id="bycode"><button class="btn" id="send" type="button">Receber código</button></div>
+      <div id="bypass" class="hide">
+        <label for="pw">Senha</label>
+        <div class="fld"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="pw" type="password" autocomplete="current-password"></div>
+        <button class="btn" id="go" type="button">Entrar</button>
+        <button id="rs" type="button">Esqueci minha senha</button>
+      </div>
+      <div><button class="lnk" id="mode" type="button">Prefiro entrar com senha</button></div>
+    </div>
+    <div id="s2" class="hide">
+      <p class="sub">Código enviado para <span class="to" id="to"></span></p>
+      <div class="code6" id="boxes"><span></span><span></span><span></span><span></span><span></span><span></span><input id="otp" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" aria-label="Código de 6 números"></div>
+      <p class="note">Entra sozinho ao digitar o 6º número.</p>
+      <button class="btn" id="open" type="button">Abrir meu e-mail</button>
+      <div><button class="lnk" id="again" type="button" disabled>Não chegou? Reenviar em 30 s</button></div>
+      <div><button class="lnk" id="other" type="button">Usar outro e-mail</button></div>
+    </div>
     <p class="msg" id="lm" aria-live="polite"></p>
   </section>
 
@@ -101,7 +130,12 @@ body:has(#login:not(.hide)) .top{display:none}
 <script>
 (function(){
 var SB='https://isrvmwebubjcvzxkorpf.supabase.co',KEY='sb_publishable_cIRcz6EVh4m_rfv_e5hrEg_1-4Y92FL';
-var sb=supabase.createClient(SB,KEY),$=function(i){return document.getElementById(i)},ME=null;
+var sb=supabase.createClient(SB,KEY,{auth:{storageKey:'bl-amb-auth'}}),$=function(i){return document.getElementById(i)},ME=null;
+// sessao propria desta area (nao mexe no login do app), valida por 30 dias
+var SINCE='bl-amb-since',MAX=30*864e5;
+function mark(){try{localStorage.setItem(SINCE,String(Date.now()))}catch(e){}}
+function since(){try{return Number(localStorage.getItem(SINCE))||0}catch(e){return 0}}
+function forget(){try{localStorage.removeItem(SINCE)}catch(e){}}
 var SYM={BRL:'R$ ',EUR:'€',GBP:'£',USD:'US$ '};
 function money(v,c){return (SYM[c]||'')+(Math.round((v||0)*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:2})}
 var ST={pending:'aguardando o professor',active:'matriculado, aguardando a 2ª mensalidade',credit_ready:'crédito liberado',paid:'crédito pago',rejected:'não confirmado'};
@@ -122,10 +156,47 @@ function draw(m){
   sb.functions.invoke('ambassador-letter').then(function(r){if(r&&r.data&&r.data.text){$('letter').textContent=r.data.text;if(r.data.level)$('lvl').textContent='Ambassador '+r.data.level}}).catch(function(){});
 }
 function load(){sb.rpc('ambassador_me').then(function(r){if(r.data&&r.data.ok)draw(r.data);else{$('app').classList.add('hide');$('login').classList.remove('hide');$('lm').className='msg bad';$('lm').textContent=r.error?'Não consegui carregar.':'Esta conta ainda não é Ambassador. Peça o seu convite ao professor.'}})}
-sb.auth.getSession().then(function(r){if(r.data.session)load();else $('login').classList.remove('hide')});
-$('go').onclick=function(){$('lm').textContent='';sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value}).then(function(r){if(r.error){$('lm').className='msg bad';$('lm').textContent='E-mail ou senha incorretos.'}else load()})};
+sb.auth.getSession().then(function(r){
+  if(!r.data.session){$('login').classList.remove('hide');return}
+  if(since()&&Date.now()-since()>MAX){forget();sb.auth.signOut({scope:'local'}).then(function(){$('login').classList.remove('hide')});return}
+  if(!since())mark();load()});
+// entrada por codigo
+var MAIL='',T=null,BUSY=false;
+function say(t,ok){$('lm').className='msg '+(ok?'ok':'bad');$('lm').textContent=t||''}
+function step(n){$('s1').classList.toggle('hide',n!==1);$('s2').classList.toggle('hide',n!==2);say('')}
+function paint(){var v=$('otp').value;[].forEach.call($('boxes').querySelectorAll('span'),function(x,i){x.textContent=v.charAt(i);x.classList.toggle('cur',i===Math.min(v.length,5))})}
+function count(){var n=30;clearInterval(T);function w(){var d=n>0;$('again').disabled=d;$('again').classList.toggle('on',!d);$('again').textContent=d?'Não chegou? Reenviar em '+n+' s':'Não chegou? Reenviar'}w();T=setInterval(function(){n--;w();if(n<=0)clearInterval(T)},1000)}
+function wait(e){return e&&(e.status===429||/security purposes|rate limit/i.test(e.message||''))}
+function sendCode(email){
+  return sb.rpc('ambassador_email_ok',{p_email:email}).then(function(r){
+    if(r.error)throw r.error;
+    if(!r.data){say('Esse e-mail não está cadastrado. Fale com a escola');return false}
+    return sb.auth.signInWithOtp({email:email,options:{shouldCreateUser:false}}).then(function(x){if(x.error)throw x.error;return true});
+  }).catch(function(e){say(wait(e)?'Espere um pouco antes de pedir outro código.':'Não consegui enviar o código. Tente de novo.');return false});
+}
+$('send').onclick=function(){
+  var e=$('em').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){say('Digite o seu e-mail.');return}
+  say('');$('send').disabled=true;
+  sendCode(e).then(function(ok){$('send').disabled=false;if(!ok)return;MAIL=e;$('to').textContent=e;$('otp').value='';step(2);paint();count();$('otp').focus()});
+};
+$('again').onclick=function(){$('again').disabled=true;say('');sendCode(MAIL).then(function(ok){count();if(ok){say('Enviamos um código novo.',true);$('otp').value='';paint();$('otp').focus()}})};
+$('other').onclick=function(){clearInterval(T);MAIL='';step(1);$('em').focus()};
+$('otp').oninput=function(){
+  var v=$('otp').value.replace(/\D/g,'').slice(0,6);$('otp').value=v;paint();if(v.length<6||BUSY)return;
+  BUSY=true;$('otp').readOnly=true;say('Entrando…',true);
+  function done(){BUSY=false;$('otp').readOnly=false}
+  function fail(t){done();$('otp').value='';paint();say(t);$('otp').focus()}
+  sb.auth.verifyOtp({email:MAIL,token:v,type:'email'}).then(function(r){if(r.error){fail(wait(r.error)?'Muitas tentativas. Espere um pouco.':'Código errado ou vencido. Confira ou peça outro.');return}done();clearInterval(T);say('');mark();load()},function(){fail('Sem conexão. Tente de novo.')});
+};
+$('otp').onfocus=function(){$('boxes').classList.add('focus');var n=$('otp').value.length;$('otp').setSelectionRange(n,n)};
+$('otp').onblur=function(){$('boxes').classList.remove('focus')};
+$('open').onclick=function(){var d=MAIL.split('@')[1]||'',u=/^(gmail|googlemail)\./.test(d)?'https://mail.google.com/':/^(outlook|hotmail|live|msn)\./.test(d)?'https://outlook.live.com/mail/':/^yahoo\./.test(d)?'https://mail.yahoo.com/':/^(icloud|me|mac)\.com$/.test(d)?'https://www.icloud.com/mail':'';if(u)window.open(u,'_blank','noopener');else location.href='mailto:'};
+$('mode').onclick=function(){var p=$('bypass').classList.contains('hide');$('bypass').classList.toggle('hide',!p);$('bycode').classList.toggle('hide',p);$('s1t').textContent=p?'Entre com seu e-mail e senha.':'Digite seu e-mail e enviamos um código para você entrar. Sem senha.';$('mode').textContent=p?'Prefiro receber um código':'Prefiro entrar com senha';say('')};
+$('em').onkeydown=function(e){if(e.key==='Enter')$($('bypass').classList.contains('hide')?'send':'go').click()};
+$('pw').onkeydown=function(e){if(e.key==='Enter')$('go').click()};
+$('go').onclick=function(){$('lm').textContent='';sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value}).then(function(r){if(r.error){$('lm').className='msg bad';$('lm').textContent='E-mail ou senha incorretos.'}else{mark();load()}})};
 $('rs').onclick=function(){var e=$('em').value.trim();if(!e){$('lm').className='msg bad';$('lm').textContent='Digite o seu e-mail acima.';return}sb.auth.resetPasswordForEmail(e,{redirectTo:location.href}).then(function(){$('lm').className='msg ok';$('lm').textContent='Se o e-mail existir, enviamos um link para criar a senha.'})};
-$('out').onclick=function(){sb.auth.signOut().then(function(){location.reload()})};
+$('out').onclick=function(){forget();sb.auth.signOut({scope:'local'}).then(function(){location.reload()})};
 function link(){return 'https://britlandacademy.co.uk/?ref='+encodeURIComponent(ME.code)}
 $('cp').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(link()):Promise.reject()).then(function(){$('cp').textContent='Link copiado'},function(){$('cp').textContent=link()})};
 $('sh').onclick=function(){var t='Tem um presente da Britland Academy para você: 10% de desconto na 1ª mensalidade. Abra o convite: '+link();if(navigator.share)navigator.share({text:t}).catch(function(){});else window.open('https://wa.me/?text='+encodeURIComponent(t))};
