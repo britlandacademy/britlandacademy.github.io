@@ -5,15 +5,16 @@
 'use strict';
 
 var PLANS=[
-  {k:'essential',    nome:'Essential',     BRL:260,  EUR:50},
-  {k:'fluency-club', nome:'Fluency Club',  BRL:790,  EUR:168, hi:true},
-  {k:'vip-intensive',nome:'VIP Intensive', BRL:1800, EUR:360}
+  {k:'essential',    nome:'Essential',     BRL:260,  EUR:55, X:5},
+  {k:'fluency-club', nome:'Fluency Club',  BRL:790,  EUR:180, X:12, hi:true},
+  {k:'vip-intensive',nome:'VIP Intensive', BRL:1800, EUR:390, X:30}
 ];
 
 var T={
 pt:{best:'Mais escolhido',title:'Escolha seu plano',cta:'Começar com 2 aulas grátis',
     sub:'Comece com 2 aulas grátis. Você só decide depois.',mo:' /mês',
     nostack:'Os descontos não acumulam: aplicamos sempre o maior.',
+    xfer:'Em euros, o preço é o do cartão. Pagando por Wise, Revolut ou transferência (IBAN), você ganha €5 (Essential), €12 (Fluency Club) ou €30 (VIP Intensive) de desconto por mês.',
     dupla:'Estuda com alguém? No Fluency Club, os dois ganham 10% enquanto os dois estiverem ativos.',
     first:'A cobrança começa na 3ª aula, a primeira regular. As 2 aulas de teste são grátis.',
     cur:'Moeda',per:'Forma de pagamento',
@@ -34,6 +35,7 @@ pt:{best:'Mais escolhido',title:'Escolha seu plano',cta:'Começar com 2 aulas gr
 en:{best:'Most popular',title:'Choose your plan',cta:'Start with 2 free lessons',
     sub:'Start with 2 free lessons. You only decide afterwards.',mo:' /month',
     nostack:'Discounts do not stack: we always apply the best one.',
+    xfer:'In euros, the price shown is the card price. Paying by Wise, Revolut or bank transfer (IBAN) takes €5 (Essential), €12 (Fluency Club) or €30 (VIP Intensive) off each month.',
     dupla:'Studying with someone? On the Fluency Club you both get 10% off while both stay active.',
     first:'Billing starts on your 3rd lesson, the first regular one. The 2 trial lessons are free.',
     cur:'Currency',per:'Payment option',
@@ -121,6 +123,7 @@ function render(l){
   host.append(grid);
 
   host.append(el('p',{class:'note'},L.nostack+' '+L.dupla));
+  if(cur==='EUR')host.append(el('p',{class:'note',style:'margin-top:6px'},L.xfer));
   host.append(el('p',{class:'note',style:'margin-top:6px'},((cur!=='BRL'&&L.paynote_e[per])||L.paynote[per])+'. '+L.first));
 }
 
