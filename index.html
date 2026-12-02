@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="description" content="Aulas online de inglês, espanhol e Business English, individuais ou em turmas de até 4 alunos. Semana experimental grátis.">
-<link rel="icon" href="favicon-32.png"><link rel="icon" type="image/svg+xml" href="img/britland-shield.svg">
+<link rel="icon" href="favicon-32.png"><link rel="icon" type="image/svg+xml" href="img/britland-shield.svg"><link rel="stylesheet" href="brandmark.css">
 <style>
 @font-face{font-family:BLSerif;src:url(app/js/fonts/bl-serif.woff) format("woff");font-weight:700;font-display:swap}@font-face{font-family:BLSans;src:url(app/js/fonts/bl-sans.woff) format("woff");font-weight:500;font-display:swap}
 :root{--navy:#0b1733;--navy2:#10224a;--line:#27407a;--gold:#c9a13b;--gold2:#e4c06a;--ink:#f2f5fa;--mut:#c3cde2}
@@ -45,11 +45,11 @@ a{color:inherit}
 .go{margin-top:4px;display:inline-flex;gap:10px;align-items:center;font-weight:700;border:2px solid rgba(255,255,255,.85);padding:10px 22px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(4px);transition:.3s}
 .pane:hover .go{background:#fff;color:#111}
 .brand{position:absolute;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(var(--by,0));z-index:6;text-align:center;pointer-events:none;width:max-content;max-width:94vw}
-.brand img{display:block;width:clamp(150px,21vw,250px);height:auto;margin:0 auto;border-radius:20px;border:1px solid rgba(228,192,106,.55);box-shadow:0 0 36px rgba(228,192,106,.45),0 16px 30px rgba(0,0,0,.55)}
-.brand span{display:block;margin-top:10px;font:700 clamp(10px,1.2vw,13px) BLSans,Arial;letter-spacing:.3em;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.brand>img{display:block;width:clamp(84px,9vw,120px);height:auto;margin:0 auto;filter:drop-shadow(0 0 22px rgba(228,192,106,.35)) drop-shadow(0 14px 24px rgba(0,0,0,.6))}.brand .lk{display:flex;flex-direction:column;align-items:center;margin-top:12px;color:#fff;filter:drop-shadow(0 2px 10px rgba(0,0,0,.7))}.brand .lk b{font-size:clamp(26px,3.4vw,40px);color:#fff}.brand .lk i{color:#F3C65F}
+.brand .tl{display:block;margin-top:12px;font:700 clamp(10px,1.2vw,13px) BLSans,Arial;letter-spacing:.3em;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7)}
 .scrollhint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:5;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#fff;opacity:.85;animation:bob 2s ease-in-out infinite;pointer-events:none}
 @keyframes bob{50%{transform:translate(-50%,8px)}}
-@media(max-width:700px){.hero{flex-direction:column}.pane{padding:178px 16px 58px;gap:8px}.pane+.pane{padding:58px 16px 40px}.pane canvas{width:min(46%,190px)}.hero:hover .pane,.hero .pane:hover{flex:1}.pane p{display:none}.scrollhint{display:none}.brand img{width:132px}.pane h2{font-size:38px}}
+@media(max-width:700px){.hero{flex-direction:column}.pane{padding:226px 16px 58px;gap:8px}.pane+.pane{padding:58px 16px 40px}.pane canvas{width:min(46%,190px)}.hero:hover .pane,.hero .pane:hover{flex:1}.pane p{display:none}.scrollhint{display:none}.brand>img{width:72px}.brand .lk b{font-size:24px}.pane h2{font-size:38px}}
 /* ---------- tour fixo ---------- */
 .tour{position:relative;height:440vh}
 .pin{position:sticky;top:0;height:100svh;overflow:hidden}
@@ -156,6 +156,7 @@ footer{padding:26px 16px calc(26px + env(safe-area-inset-bottom,0px));text-align
 .hp-row{text-align:center;margin:0 0 12px}.hp-sel{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(11,23,51,.6)}
 .hp-sel button{font:700 14px BLSans,Arial;color:var(--ink);background:transparent;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;min-height:40px}.hp-sel button[aria-pressed=true]{background:var(--gold);color:#1a1405}
 .hp-sv{color:#2e7d4f;font-weight:600;min-height:1.2em}.hp-save{font-size:11px;background:rgba(201,161,59,.22);border-radius:99px;padding:2px 7px;margin-left:4px}.hp-sel button[aria-pressed=true] .hp-save{background:rgba(26,20,5,.18)}.hp-pr{background:#c8102e;color:#fff!important}
+.depo{background:linear-gradient(180deg,#0b1733,#091127)}.dpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:1000px;margin:0 auto}.dpg:has(.dp:only-child){max-width:560px}.dp{margin:0;background:var(--navy2);border:1px solid var(--line);border-radius:24px;padding:26px 24px;display:flex;flex-direction:column;gap:14px}.dp blockquote{margin:0;font:400 clamp(17px,2vw,20px)/1.5 BLSerif,Georgia,serif;color:#fff}.dp figcaption b{display:block;color:#fff}.dp figcaption span{color:var(--mut);font-size:14px}.dp-st{display:flex;gap:3px}.dp-st svg{width:18px;height:18px;fill:none;stroke:var(--gold2,#e4c06a);stroke-width:1.6;stroke-linejoin:round}.dp-st .on svg{fill:var(--gold2,#e4c06a)}
 #planbox .plans{margin-top:22px}#planbox .per s{opacity:.6}.hp-n{margin:10px auto 0;max-width:720px;text-align:center}
 .stu{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));top:calc(14px + env(safe-area-inset-top,0px));z-index:8;display:inline-flex;align-items:center;gap:7px;color:#fff;text-decoration:none;font:700 13px BLSans,Arial;padding:9px 15px;border-radius:999px;background:rgba(11,23,51,.72);border:1px solid rgba(228,192,106,.55);backdrop-filter:blur(6px)}
 .stu svg{width:16px;height:16px;fill:none;stroke:var(--gold2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.bar a.st{color:var(--gold2);font-weight:700;font-size:13px;text-decoration:none;margin-left:8px;white-space:nowrap}
@@ -164,11 +165,11 @@ footer{padding:26px 16px calc(26px + env(safe-area-inset-bottom,0px));text-align
 <body>
 <canvas id="dust"></canvas>
 
-<div class="bar" id="bar"><img src="app/img/britland-shield.svg" alt="Britland Academy"><a class="st" href="app/">Área do aluno</a><a class="wb wa" data-m="msg" href="#">WhatsApp</a></div>
+<div class="bar" id="bar"><img src="img/britland-shield.svg" alt="Britland Academy"><a class="st" href="app/">Área do aluno</a><a class="wb wa" data-m="msg" href="#">WhatsApp</a></div>
 
 <header class="hero" id="top">
   <a class="stu" href="app/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>Área do aluno</a>
-  <div class="brand"><img src="britland-logotipo.jpg" alt="Britland Academy"><span>Inglês · Español · Business English</span></div>
+  <div class="brand"><img src="img/britland-shield.svg" alt="" width="237" height="281"><span class="lk"><span class="blwm blwm-c" role="img" aria-label="Britland Academy"><b class="blw-b"><svg aria-hidden="true" focusable="false"><use href="img/britland-wordmark.svg#bl-britland"/></svg></b><i class="blw-a"><svg aria-hidden="true" focusable="false"><use href="img/britland-wordmark.svg#bl-academy"/></svg></i></span></span><span class="tl">Inglês · Español · Business English</span></div>
   <a class="pane uk" href="#tour" data-go="0"><canvas class="flag" data-f="uk" width="600" height="300"></canvas><h2>English</h2><p>Fale inglês com segurança, do primeiro dia à fluência.</p><span class="go">Conhecer o curso <b>→</b></span></a>
   <a class="pane es" href="#tour" data-go="1"><canvas class="flag" data-f="es" width="600" height="300"></canvas><h2>Español</h2><p>Hable español sin travarse, com acompanhamento de perto.</p><span class="go">Conhecer o curso <b>→</b></span></a>
   <div class="scrollhint">role para explorar</div>
@@ -235,10 +236,15 @@ footer{padding:26px 16px calc(26px + env(safe-area-inset-bottom,0px));text-align
   <div class="phones">
     <div class="phone" data-ph="-1"><div class="pill"></div><h4>Lesson Check</h4><div class="q">Where do you live?</div><span class="ch">I live in Spain.</span><span class="ch ok">I live in Brazil.</span><span class="ch">He lives in London.</span><div class="bar2"><i></i></div></div>
     <div class="phone" data-ph="0"><div class="pill"></div><h4>Exercises</h4><div class="tiles"><div>🏠</div><div class="m">🌳</div><div>🚗</div><div>📚</div><div>☕</div><div>✈️</div></div><div class="bar2"><i style="width:40%"></i></div></div>
-    <div class="phone" data-ph="1"><div class="pill"></div><h4>Certificate</h4><div class="cert"><img src="app/img/britland-shield.svg" alt=""><b>Stage 1</b><small>Concluído com êxito</small><div class="ln"></div><small>Britland Academy</small></div><div class="bar2"><i style="width:100%"></i></div></div>
+    <div class="phone" data-ph="1"><div class="pill"></div><h4>Certificate</h4><div class="cert"><img src="img/britland-shield.svg" alt=""><b>Stage 1</b><small>Concluído com êxito</small><div class="ln"></div><small>Britland Academy</small></div><div class="bar2"><i style="width:100%"></i></div></div>
   </div>
 </div></section>
 
+<section class="sec depo" id="depoimentos" hidden><div class="in">
+  <h2 class="t">O que dizem nossos alunos</h2>
+  <p class="sub">Depoimentos de quem estuda na Britland, escritos por eles mesmos.</p>
+  <div id="dpbox" class="dpg"></div>
+</div></section>
 <section class="sec planos" id="planos"><div class="in">
   <div class="ctr rv"><span class="free">★ Semana experimental: 2 aulas grátis</span></div>
   <h2 class="t rv d1">Escolha seu plano</h2>
@@ -268,10 +274,10 @@ if(INSTAGRAM){var ig=document.getElementById('ig');ig.href=INSTAGRAM;ig.hidden=f
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;if(RM)document.documentElement.classList.add('rm');
 var $=function(s,r){return (r||document).querySelector(s)},clamp=function(v,a,b){return Math.max(a||0,Math.min(b==null?1:b,v))};
 /* ---- bandeiras ---- */
-var SV={uk:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30"><clipPath id="s"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#s)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>',es:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30"><rect width="60" height="30" fill="#AA151B"/><rect y="7.5" width="60" height="15" fill="#F1BF00"/></svg>'};
+var SV={uk:'<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 60 30"><clipPath id="s"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#s)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>',es:'<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 60 30"><rect width="60" height="30" fill="#AA151B"/><rect y="7.5" width="60" height="15" fill="#F1BF00"/></svg>'};
 var IM={},flags=[].slice.call(document.querySelectorAll('canvas.flag')),vis=new Set(),wind=0,phase=0,lastT=0;
 Object.keys(SV).forEach(function(k){var i=new Image();i.onload=function(){IM[k]=i;};i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(SV[k]);});
-function wave(c,img,ph,amp){var x=c.getContext('2d'),W=c.width,H=c.height,A=H*.04*amp,pad=H*.04*3.2,S=4;x.clearRect(0,0,W,H);
+function wave(c,img,ph,amp){var x=c.getContext('2d'),W=c.width,H=c.height,A=H*.03*Math.min(amp,1.6),pad=H*.03*1.6*1.15+2,S=4;x.clearRect(0,0,W,H);
   for(var i=0;i<W;i+=S){var f=(.35+.65*i/W),a=Math.sin(i/W*Math.PI*2.3-ph)*A*f,d=Math.cos(i/W*Math.PI*2.3-ph)*A*f;
     x.drawImage(img,i/W*img.width,0,S/W*img.width,img.height,i,pad+a,S+1,H-pad*2);var sh=d/(H*.04*3);x.fillStyle=sh>0?'rgba(0,0,0,'+(sh*.28)+')':'rgba(255,255,255,'+(-sh*.22)+')';x.fillRect(i,pad+a,S+1,H-pad*2);}}
 if('IntersectionObserver' in window){var fo=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target);});});flags.forEach(function(c){fo.observe(c);});}
@@ -285,7 +291,7 @@ var maps={};
 [].forEach.call(document.querySelectorAll('.mapbox'),function(box){
   var k=box.dataset.k,sv=$('svg.map',box),pop=$('.pop',box),cap=box.parentNode.querySelector('.cap'),dots=[].slice.call(sv.querySelectorAll('.dot')),land=$('.land',sv);
   PH[k].forEach(function(u){var im=new Image();im.src=u;});
-  var m={k:k,act:-1,hold:0,dots:dots,land:land};maps[k]=m;
+  var m={k:k,act:-1,hold:0,dots:dots,land:land,pop:pop};maps[k]=m;
   function place(n){var d=dots[n].querySelector('circle.c').getBoundingClientRect(),b=box.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;var cx=d.left+d.width/2-b.left,cy=d.top+d.height/2-b.top;var onR=cx>b.width/2,l=onR?cx-pw-26:cx+26,t=cy-ph/2;l=Math.max(-pw*.6,Math.min(b.width-pw*.4,l));if(innerWidth<=820){l=Math.max(-20,Math.min(b.width-pw+20,cx-pw/2));t=cy-ph-18;if(t<-10)t=cy+22;}pop.style.left=l+'px';pop.style.top=t+'px';}
   m.show=function(n,withPop){m.act=n;dots.forEach(function(d,j){d.classList.toggle('act',j===n);});var c=CITY[k][n];cap.querySelector('b').textContent=c[0];cap.querySelector('span').textContent=c[1];if(withPop){pop.querySelector('.pi').style.backgroundImage='url("'+PH[k][n]+'")';pop.querySelector('b').textContent=c[0];place(n);pop.classList.add('on');}};
   m.hide=function(){pop.classList.remove('on');};
@@ -293,6 +299,16 @@ var maps={};
   document.addEventListener('click',function(){m.hold=0;m.hide();});
   m.show(0,false);
 });
+/* mapas: desenham sozinhos (~2,4 s) quando aparecem; depois as cidades se revezam a cada 3 s */
+function sceneTick(m,now,show){
+  if(!m.t0)m.t0=now;var el=now-m.t0,q=clamp(el/2400),n=m.dots.length;
+  m.land.style.strokeDashoffset=String(1-clamp(q/.34));m.land.style.fillOpacity=String(clamp((q-.28)/.16)*.92);
+  m.dots.forEach(function(d,i){d.classList.toggle('lit',q>(.42+i*(.5/n)));});
+  if(!show){m.hide();return;}
+  if(now<m.hold)return;
+  var act=q<1?Math.floor(clamp((q-.42)/.5)*n-1e-6):Math.floor((el-2400)/3000)%n;
+  if(act>=0&&(act!==m.act||!m.pop.classList.contains('on')))m.show(act,true);
+}
 function sceneUpdate(m,q){
   var n=m.dots.length;
   m.land.style.strokeDashoffset=String(1-clamp(q/.34));m.land.style.fillOpacity=String(clamp((q-.28)/.16)*.92);
@@ -322,7 +338,7 @@ function frame(ts){
     $('#b1').style.transform='translate('+(p*-18)+'vw,'+(p*30)+'vh)';$('#b2').style.transform='translate('+(p*14)+'vw,'+(p*-34)+'vh)';
     $('#r1').style.transform='translateY('+(p*-26)+'vh) rotate('+(p*200)+'deg)';$('#r2').style.transform='translateY('+(p*22)+'vh) scale('+(1+p*.6)+')';
     var inTour=r.top<vh&&r.bottom>0;
-    if(inTour){sceneUpdate(maps.uk,clamp(p/.5));sceneUpdate(maps.es,clamp((p-.5)/.5));}
+    if(inTour){var nw=performance.now();sceneTick(maps.uk,nw,e<.5);if(e>=.5||maps.es.t0)sceneTick(maps.es,nw,e>=.5);}
   }else{[maps.uk,maps.es].forEach(function(m){m.dots.forEach(function(d){d.classList.add('lit');});});}
   /* business e telefones */
   var biz=$('#business').getBoundingClientRect();var bp=clamp(1-biz.top/(vh+biz.height));
@@ -350,7 +366,7 @@ if('IntersectionObserver' in window){var ro=new IntersectionObserver(function(es
 [].forEach.call(document.querySelectorAll('[data-n]'),function(n){var to=+n.dataset.n;if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();var s=performance.now();(function u(t){var p=Math.min(1,(t-s)/1200);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(u);})(s);}}).observe(n);else n.textContent=to;});
 })();
 </script>
-<script src="js/home-planos.js"></script>
+<script src="js/home-planos.js"></script><script src="js/home-depoimentos.js"></script>
 </body>
 </html>
 
