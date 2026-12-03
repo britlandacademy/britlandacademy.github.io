@@ -170,6 +170,13 @@ footer{padding:26px 16px calc(26px + env(safe-area-inset-bottom,0px));text-align
 .hp-sel button{font:700 14px BLSans,Arial;color:var(--ink);background:transparent;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;min-height:40px}.hp-sel button[aria-pressed=true]{background:var(--gold);color:#1a1405}
 .hp-sv{color:#2e7d4f;font-weight:600;min-height:1.2em}.hp-save{font-size:11px;background:rgba(201,161,59,.22);border-radius:99px;padding:2px 7px;margin-left:4px}.hp-sel button[aria-pressed=true] .hp-save{background:rgba(26,20,5,.18)}.hp-pr{background:#c8102e;color:#fff!important}
 .depo{background:linear-gradient(180deg,#0b1733,#091127)}.dpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:1000px;margin:0 auto}.dpg:has(.dp:only-child){max-width:560px}.dp{margin:0;background:var(--navy2);border:1px solid var(--line);border-radius:24px;padding:26px 24px;display:flex;flex-direction:column;gap:14px}.dp blockquote{margin:0;font:400 clamp(17px,2vw,20px)/1.5 BLSerif,Georgia,serif;color:#fff}.dp figcaption b{display:block;color:#fff}.dp figcaption span{color:var(--mut);font-size:14px}.dp-st{display:flex;gap:3px}.dp-st svg{width:18px;height:18px;fill:none;stroke:var(--gold2,#e4c06a);stroke-width:1.6;stroke-linejoin:round}.dp-st .on svg{fill:var(--gold2,#e4c06a)}
+#planbox .hp-title{font:700 clamp(20px,2.6vw,28px) BLSerif,Georgia,serif;text-align:center;margin:0 0 6px;color:#fff}#planbox .hp-subt{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 14px}
+#planbox .hp-ctl{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}.hp-cur{font:700 14px BLSans,Arial;color:var(--ink);background:rgba(11,23,51,.6);border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:40px}
+.hp-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;max-width:760px;margin:0 auto 6px}.hp-guide button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;font:inherit;color:var(--ink);background:rgba(11,23,51,.6);border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:52px;cursor:pointer}
+.hp-guide small{color:var(--mut);font-size:12.5px}.hp-guide b{font-size:15px}.hp-guide button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.pcard.hp-on{outline:2px solid var(--gold);outline-offset:3px}
+.hp-box{max-width:720px;margin:18px auto 0;padding:14px 18px;border:1px solid var(--line);border-radius:18px;background:rgba(11,23,51,.6)}.hp-box h4,.hp-faq h4{margin:0 0 6px;color:#fff}.hp-box p{margin:6px 0 0;color:var(--mut);font-size:14.5px}
+.hp-faq{max-width:720px;margin:22px auto 0}.hp-faq details{border-top:1px solid var(--line);padding:10px 2px}.hp-faq summary{font-weight:700;cursor:pointer;color:#fff}.hp-faq details p{margin:6px 0 0;color:var(--mut);font-size:14.5px}
 #planbox .plans{margin-top:22px}#planbox .per s{opacity:.6}.hp-n{margin:10px auto 0;max-width:720px;text-align:center}
 .stu{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));top:calc(14px + env(safe-area-inset-top,0px));z-index:8;display:inline-flex;align-items:center;gap:7px;color:#fff;text-decoration:none;font:700 13px BLSans,Arial;padding:9px 15px;border-radius:999px;background:rgba(11,23,51,.72);border:1px solid rgba(228,192,106,.55);backdrop-filter:blur(6px)}
 .stu svg{width:16px;height:16px;fill:none;stroke:var(--gold2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.bar a.st{color:var(--gold2);font-weight:700;font-size:13px;text-decoration:none;margin-left:8px;white-space:nowrap}
@@ -260,8 +267,6 @@ footer{padding:26px 16px calc(26px + env(safe-area-inset-bottom,0px));text-align
 </div></section>
 <section class="sec planos" id="planos"><div class="in">
   <div class="ctr rv"><span class="free">★ Semana experimental: 2 aulas grátis</span></div>
-  <h2 class="t rv d1">Escolha seu plano</h2>
-  <p class="sub rv d2">Comece pela semana experimental. Só depois você decide.</p>
   <div id="planbox" class="rv d3"></div>
   <p class="note rv">Em dúvida? Comece pela semana grátis e me conte seu objetivo.</p>
 </div></section>
@@ -378,7 +383,7 @@ if('IntersectionObserver' in window){var ro=new IntersectionObserver(function(es
 [].forEach.call(document.querySelectorAll('[data-n]'),function(n){var to=+n.dataset.n;if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();var s=performance.now();(function u(t){var p=Math.min(1,(t-s)/1200);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(u);})(s);}}).observe(n);else n.textContent=to;});
 })();
 </script>
-<script src="js/track.js" data-area="site" defer></script><script src="js/home-convite.js" defer></script><script src="js/home-planos.js"></script><script src="js/home-depoimentos.js"></script>
+<script src="js/track.js" data-area="site" defer></script><script src="js/home-convite.js" defer></script><script src="js/home-planos.js?v=2"></script><script src="js/home-depoimentos.js"></script>
 </body>
 </html>
 
