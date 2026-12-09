@@ -5,7 +5,7 @@
 var SB='https://isrvmwebubjcvzxkorpf.supabase.co',KEY='sb_publishable_cIRcz6EVh4m_rfv_e5hrEg_1-4Y92FL',NUM='5511914881274';
 var ORDER=['essential','fluency-club','vip-intensive'];
 var FALL={plans:{'essential':{nome:'Essential',BRL:179,EUR:39,xfer:2.1},'fluency-club':{nome:'Fluency Club',BRL:490,EUR:126,xfer:6.1},'vip-intensive':{nome:'VIP Intensive',BRL:1290,EUR:279,xfer:14.1}},
-  disc:{cartao6_BRL:6,cartao6_EUR:6,cartao12_BRL:10,cartao12_EUR:10,avista6:10,avista12:15},promo:{until:'2026-12-01T03:00:00Z',cartao6_BRL:20,avista6:30},
+  disc:{cartao6_BRL:6,cartao6_EUR:6,cartao12_BRL:10,cartao12_EUR:10,avista6:12,avista12:15},promo:{until:'2026-12-01T03:00:00Z',cartao6_BRL:20,avista6:30},
   dupla:{BRL:441,EUR:105,xfer:5.1},ref:{disc:10}};
 var D=FALL,FX=null,lang='pt',cur='BRL',basis='',per='avista12',sel='fluency-club',host;
 
@@ -199,7 +199,7 @@ function render(){
   gk.forEach(function(k){
     var p=D.plans[k],X=L.plans[k];if(!p)return;
     var bf=base(k,pp.card);if(bf==null)return;ok=true;
-    var val=r2(bf*(1-pp.off/100)),ref=base(k,true),sv=(ref-val)*pp.mo;
+    var val=r2(bf*(1-pp.off/100)),ref=base(k,true),sv=(ref-val)*(pp.fid||pp.mo);
     var c=el('div',{class:'pcard'+(k==='fluency-club'?' vip':'')+(sel===k?' hp-on':'')});
     if(k==='fluency-club')c.append(el('span',{class:'badge'},L.main));
     c.append(el('h3',{},p.nome),el('div',{class:'pr'},[money(val),el('small',{},' '+L.mo)]),
