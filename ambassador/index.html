@@ -206,5 +206,7 @@ $('cs').onclick=function(){var n=$('cn').value.trim();if(n.length<2){$('cm').cla
 $('sv').onclick=function(){sb.rpc('ambassador_save_payout',{p:{method:ME.currency,holder:$('ph').value.trim(),account:$('pa').value.trim(),extra:$('px').value.trim()}}).then(function(r){$('sm').className='msg '+(r.error?'bad':'ok');$('sm').textContent=r.error?'Não consegui salvar.':'Dados salvos.'})};
 })();
 </script>
+<div data-bl-social></div>
+<script src="/app/js/redes.js" charset="utf-8"></script>
 </body>
 </html>
