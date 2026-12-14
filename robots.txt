@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /app/admin.html
+Disallow: /app/mapa.html
+Disallow: /ambassador/
+Disallow: /*.sql$
+
+Sitemap: https://www.britlandacademy.co.uk/sitemap.xml
