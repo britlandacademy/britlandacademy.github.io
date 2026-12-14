@@ -124,11 +124,17 @@ body:has(#login:not(.hide)) .top{display:none}
       <p class="hint">Se você também é aluno, pode pedir ao professor para abater o valor na sua mensalidade.</p></div></div>
     <p style="text-align:center;margin-top:18px"><button class="btn g" id="out" type="button">Sair</button></p>
   </section>
+
+  <section id="rec" class="hide"><div class="card"><h2>Criar nova senha</h2><p class="hint">Escolha uma senha com pelo menos 6 caracteres.</p>
+    <label for="npw">Nova senha</label><input id="npw" type="password" autocomplete="new-password">
+    <label for="npw2">Repita a nova senha</label><input id="npw2" type="password" autocomplete="new-password">
+    <button class="btn" id="npsv" type="button" style="margin-top:14px">Salvar nova senha</button>
+    <p class="msg" id="nmsg" aria-live="polite"></p></div></section>
 </div>
 <div class="ov hide" id="ov"><div class="dlg" role="dialog" aria-modal="true"><h3 style="margin-bottom:6px">Reivindicar indicações</h3><p class="hint">Qual é o nome do aluno que você indicou? Pode ser um de cada vez.</p>
   <label for="cn">Nome do aluno indicado</label><input id="cn"><label for="cnn">Observação (opcional)</label><input id="cnn" placeholder="Ex.: indiquei em 2023">
   <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="cs" type="button">Enviar</button><button class="btn g" id="cx" type="button">Cancelar</button></div><p class="msg" id="cm"></p></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
 <script>
 (function(){
 var SB='https://isrvmwebubjcvzxkorpf.supabase.co',KEY='sb_publishable_cIRcz6EVh4m_rfv_e5hrEg_1-4Y92FL';
@@ -158,6 +164,8 @@ function draw(m){
   sb.functions.invoke('ambassador-letter').then(function(r){if(r&&r.data&&r.data.text){$('letter').textContent=r.data.text;if(r.data.level)$('lvl').textContent='Ambassador '+r.data.level}}).catch(function(){});
 }
 function load(){sb.rpc('ambassador_me').then(function(r){if(r.data&&r.data.ok)draw(r.data);else{$('app').classList.add('hide');$('login').classList.remove('hide');$('lm').className='msg bad';$('lm').textContent=r.error?'Não consegui carregar.':'Esta conta ainda não é Ambassador. Peça o seu convite ao professor.'}})}
+sb.auth.onAuthStateChange(function(ev){if(ev==='PASSWORD_RECOVERY'){$('login').classList.add('hide');$('app').classList.add('hide');$('rec').classList.remove('hide');}});
+$('npsv').onclick=function(){var a=$('npw').value,b=$('npw2').value,m=$('nmsg');if(a.length<6){m.className='msg bad';m.textContent='Escolha pelo menos 6 caracteres.';return;}if(a!==b){m.className='msg bad';m.textContent='As duas senhas são diferentes.';return;}m.textContent='Salvando…';sb.auth.updateUser({password:a}).then(function(r){if(r.error){m.className='msg bad';m.textContent='Não consegui salvar a senha.';return;}$('rec').classList.add('hide');mark();load();});};
 sb.auth.getSession().then(function(r){
   if(!r.data.session){$('login').classList.remove('hide');return}
   if(since()&&Date.now()-since()>MAX){forget();sb.auth.signOut({scope:'local'}).then(function(){$('login').classList.remove('hide')});return}
@@ -201,7 +209,7 @@ $('rs').onclick=function(){var e=$('em').value.trim();if(!e){$('lm').className='
 $('out').onclick=function(){forget();sb.auth.signOut({scope:'local'}).then(function(){location.reload()})};
 function link(){return 'https://britlandacademy.co.uk/?ref='+encodeURIComponent(ME.code)}
 $('cp').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(link()):Promise.reject()).then(function(){$('cp').textContent='Link copiado'},function(){$('cp').textContent=link()})};
-$('sh').onclick=function(){var t='Tem um presente da Britland Academy para você: 10% de desconto na 1ª mensalidade. Abra o convite: '+link();if(navigator.share)navigator.share({text:t}).catch(function(){});else window.open('https://wa.me/?text='+encodeURIComponent(t))};
+$('sh').onclick=function(){var t='Tem um presente da Britland Academy para você: 10% de desconto na 1ª mensalidade. Abra o convite: '+link();if(navigator.share)navigator.share({text:t}).catch(function(){});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')};
 $('cl').onclick=function(){$('cn').value='';$('cnn').value='';$('cm').textContent='';$('ov').classList.remove('hide')};$('cx').onclick=function(){$('ov').classList.add('hide')};
 $('cs').onclick=function(){var n=$('cn').value.trim();if(n.length<2){$('cm').className='msg bad';$('cm').textContent='Digite o nome do aluno.';return}
   sb.rpc('ambassador_claim',{p_name:n,p_note:$('cnn').value.trim()||null}).then(function(r){if(r.error){$('cm').className='msg bad';$('cm').textContent='Não consegui enviar.';return}$('cm').className='msg ok';$('cm').textContent='Enviado. O professor vai confirmar.';setTimeout(function(){$('ov').classList.add('hide');load();tab('ind')},900)})};
