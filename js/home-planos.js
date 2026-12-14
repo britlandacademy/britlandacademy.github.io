@@ -121,8 +121,17 @@ function guessCC(){
   return /^pt/i.test(ls[0]||'')?'BR':'US';
 }
 function guessLang(){
+  try{var q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase();if(T[q])return q;}catch(e){}
   try{var s=localStorage.getItem('bl_site_lang');if(T[s])return s;}catch(e){}
-  var l=String(navigator.language||'pt').slice(0,2).toLowerCase();return T[l]?l:'en';
+  return 'pt';
+}
+function getRef(){
+  try{
+    var q=new URLSearchParams(location.search).get('ref')||'';
+    q=q.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,20);
+    if(q)return q;
+    return (localStorage.getItem('bl_ref')||'').trim().toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,20);
+  }catch(e){return '';}
 }
 var CURS=[['BRL','R$'],['EUR','€'],['GBP','£'],['USD','US$'],['CAD','CA$']].concat(Object.keys(LOCALS).map(function(k){return [k,LOCALS[k][0].trim()+' '+k];}));
 function curBasis(c){if(c==='BRL'||c==='EUR')return '';if(c==='USD')return basis==='brl'?'brl':'eur';return LOCALS[c]?'local':'eur';}
@@ -209,7 +218,9 @@ function render(){
       el('ul',{},X.li.map(function(x){return el('li',{},x);})),
       el('div',{class:'per'},X.pace));
     if(per==='mensal'&&cur==='EUR'&&ref-bf>0.004)c.append(el('div',{class:'per hp-sv'},L.xs+pc1(Math.round((ref-bf)/ref*1000)/10)+L.xs2));
-    c.append(el('a',{class:'cta'+(k==='fluency-club'?'':' ghost'),href:'https://wa.me/'+NUM+'?text='+encodeURIComponent(L.wa(p.nome,L.per[per])),target:'_blank',rel:'noopener'},L.cta));
+    var rc=getRef(),wm=L.wa(p.nome,L.per[per]);
+    if(rc)wm+=(lang==='en'?' (referral code: '+rc+')':lang==='es'?' (código de invitación: '+rc+')':' (código de convite: '+rc+')');
+    c.append(el('a',{class:'cta wa'+(k==='fluency-club'?'':' ghost'),href:'https://wa.me/'+NUM+'?text='+encodeURIComponent(wm),target:'_blank',rel:'noopener'},L.cta));
     g.append(c);});
   host.append(g);
   if(!ok)return;

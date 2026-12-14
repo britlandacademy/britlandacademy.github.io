@@ -50,7 +50,7 @@ a{color:inherit}
 .brand .tl{display:block;margin-top:12px;font:700 clamp(10px,1.2vw,13px) BLSans,Arial;letter-spacing:.3em;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7)}
 .scrollhint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:5;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#fff;opacity:.85;animation:bob 2s ease-in-out infinite;pointer-events:none}
 @keyframes bob{50%{transform:translate(-50%,8px)}}
-@media(max-width:700px){.hero{flex-direction:column}.pane{padding:226px 16px 58px;gap:8px}.pane+.pane{padding:58px 16px 40px}.pane canvas{width:min(46%,190px)}.hero:hover .pane,.hero .pane:hover{flex:1}.pane p{display:none}.scrollhint{display:none}.brand>img{width:72px}.brand .lk b{font-size:24px}.pane h2{font-size:38px}}
+@media(max-width:700px){.hero{flex-direction:column}.pane{padding:260px 16px 52px;gap:8px}.pane+.pane{padding:58px 16px 40px}.pane canvas{width:min(46%,190px)}.hero:hover .pane,.hero .pane:hover{flex:1}.pane p{display:none}.scrollhint{display:none}.brand{top:calc(58px + env(safe-area-inset-top,0px))}.brand>img{width:72px}.brand .lk b{font-size:24px}.pane h2{font-size:38px}}
 /* ---------- tour fixo ---------- */
 .tour{position:relative;height:440vh}
 .pin{position:sticky;top:0;height:100svh;overflow:hidden}
@@ -169,7 +169,8 @@ footer{padding:26px 16px calc(26px + env(safe-area-inset-bottom,0px));text-align
 .rm .map .land{stroke-dashoffset:0;fill-opacity:.9}.rm .dot{opacity:1}.rm *{animation:none!important}.rm .rv{opacity:1;transform:none}
 .hp-row{text-align:center;margin:0 0 12px}.hp-sel{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(11,23,51,.6)}
 .hp-sel button{font:700 14px BLSans,Arial;color:var(--ink);background:transparent;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;min-height:40px}.hp-sel button[aria-pressed=true]{background:var(--gold);color:#1a1405}
-.hp-sv{color:#2e7d4f;font-weight:600;min-height:1.2em}.hp-save{font-size:11px;background:rgba(201,161,59,.22);border-radius:99px;padding:2px 7px;margin-left:4px}.hp-sel button[aria-pressed=true] .hp-save{background:rgba(26,20,5,.18)}.hp-pr{background:#c8102e;color:#fff!important}
+.hp-sv{color:#6ee7a8;font-weight:700;min-height:1.2em}.hp-save{font-size:11px;background:rgba(201,161,59,.22);border-radius:99px;padding:2px 7px;margin-left:4px}.hp-sel button[aria-pressed=true] .hp-save{background:rgba(26,20,5,.18)}.hp-pr{background:#c8102e;color:#fff!important}
+@media(max-width:700px){.hp-sel.hp-per{border-radius:20px;padding:8px;width:100%}.hp-sel.hp-per button{width:100%}}
 .depo{background:linear-gradient(180deg,#0b1733,#091127)}.dpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:1000px;margin:0 auto}.dpg:has(.dp:only-child){max-width:560px}.dp{margin:0;background:var(--navy2);border:1px solid var(--line);border-radius:24px;padding:26px 24px;display:flex;flex-direction:column;gap:14px}.dp blockquote{margin:0;font:400 clamp(17px,2vw,20px)/1.5 BLSerif,Georgia,serif;color:#fff}.dp figcaption b{display:block;color:#fff}.dp figcaption span{color:var(--mut);font-size:14px}.dp-st{display:flex;gap:3px}.dp-st svg{width:18px;height:18px;fill:none;stroke:var(--gold2,#e4c06a);stroke-width:1.6;stroke-linejoin:round}.dp-st .on svg{fill:var(--gold2,#e4c06a)}
 #planbox .hp-title{font:700 clamp(20px,2.6vw,28px) BLSerif,Georgia,serif;text-align:center;margin:0 0 6px;color:#fff}#planbox .hp-subt{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 14px}
 #planbox .hp-ctl{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}.hp-cur{font:700 14px BLSans,Arial;color:var(--ink);background:rgba(11,23,51,.6);border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:40px}
@@ -192,7 +193,7 @@ footer{padding:26px 16px calc(26px + env(safe-area-inset-bottom,0px));text-align
   <a class="stu" href="app/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>Área do aluno</a>
   <div class="brand"><img src="img/britland-shield.svg" alt="" width="237" height="281"><span class="lk"><span class="blwm blwm-c" role="img" aria-label="Britland Academy"><b class="blw-b"><svg aria-hidden="true" focusable="false"><use href="img/britland-wordmark.svg#bl-britland"/></svg></b><i class="blw-a"><svg aria-hidden="true" focusable="false"><use href="img/britland-wordmark.svg#bl-academy"/></svg></i></span></span><span class="tl">Inglês · Español · Business English</span></div>
   <a class="pane uk" href="#tour" data-go="0"><canvas class="flag" data-f="uk" width="600" height="300"></canvas><h2>English</h2><p>Fale inglês com segurança, do primeiro dia à fluência.</p><span class="go">Conhecer o curso <b>→</b></span></a>
-  <a class="pane es" href="#tour" data-go="1"><canvas class="flag" data-f="es" width="600" height="300"></canvas><h2>Español</h2><p>Hable español sin travarse, com acompanhamento de perto.</p><span class="go">Conhecer o curso <b>→</b></span></a>
+  <a class="pane es" href="#tour" data-go="1"><canvas class="flag" data-f="es" width="600" height="300"></canvas><h2>Español</h2><p>Hable español sin trabarse, com acompanhamento de perto.</p><span class="go">Conhecer o curso <b>→</b></span></a>
   <div class="scrollhint">role para explorar</div>
 </header>
 
@@ -210,7 +211,7 @@ footer{padding:26px 16px calc(26px + env(safe-area-inset-bottom,0px));text-align
       </svg><div class="pop"><div class="pi"></div><b></b><small>Foto: Wikimedia Commons · domínio público</small></div></div><div class="cap"><b></b><span></span></div></div>
   </div>
   <div class="scene es" id="sE" style="opacity:0">
-    <div class="txt"><span class="tag">Curso de Español</span><h2>Hable español <em>sin travarse</em></h2>
+    <div class="txt"><span class="tag">Curso de Español</span><h2>Hable español <em>sin trabarse</em></h2>
       <p class="lead">Seis etapas claras, preparação para o DELE (A1 a C2) e acompanhamento de perto até você falar com naturalidade.</p>
       <div class="flagwrap"><canvas class="flag" data-f="es" width="600" height="300"></canvas></div></div>
     <div class="mapcol"><div class="mapbox" data-k="es"><svg class="map" viewBox="0 0 600 454" data-city="es" role="img" aria-label="Mapa da Espanha">
@@ -379,11 +380,17 @@ for(var i=0;i<(innerWidth<700?30:64);i++)PT.push({x:Math.random(),y:Math.random(
 (function dust(ts){if(RM)return;dx.clearRect(0,0,dc.width,dc.height);PT.forEach(function(q){q.y-=q.v;if(q.y<-.02){q.y=1.02;q.x=Math.random();}var x=(q.x+Math.sin(ts/2000+q.p)*.012)*dc.width,y=((q.y-sy*q.z/innerHeight*.35)%1.04+1.04)%1.04*dc.height;dx.beginPath();dx.fillStyle='rgba(228,192,106,'+(q.o*(.6+.4*Math.sin(ts/600+q.p)))+')';dx.shadowColor='#e4c06a';dx.shadowBlur=8;dx.arc(x,y,q.r,0,6.3);dx.fill();});requestAnimationFrame(dust);})(0);
 /* revelar e contar */
 var rv=[].slice.call(document.querySelectorAll('.rv'));
-if('IntersectionObserver' in window){var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in2');ro.unobserve(e.target);}});},{threshold:.15});rv.forEach(function(n){ro.observe(n);});}else rv.forEach(function(n){n.classList.add('in2');});
+function revealVisible(){
+  var vh=window.innerHeight||800;
+  rv.forEach(function(n){var rc=n.getBoundingClientRect();if(rc.top<vh*1.15)n.classList.add('in2');});
+  if(location.hash&&location.hash.length>1){try{var tg=document.getElementById(location.hash.slice(1));if(tg){tg.querySelectorAll('.rv').forEach(function(n){n.classList.add('in2');});}}catch(e){}}
+}
+if('IntersectionObserver' in window){var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in2');ro.unobserve(e.target);}});},{threshold:.01});rv.forEach(function(n){ro.observe(n);});}else rv.forEach(function(n){n.classList.add('in2');});
+revealVisible();addEventListener('scroll',revealVisible,{passive:true});addEventListener('hashchange',revealVisible);
 [].forEach.call(document.querySelectorAll('[data-n]'),function(n){var to=+n.dataset.n;if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();var s=performance.now();(function u(t){var p=Math.min(1,(t-s)/1200);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(u);})(s);}}).observe(n);else n.textContent=to;});
 })();
 </script>
-<script src="js/track.js" data-area="site" defer></script><script src="js/home-convite.js" defer></script><script src="js/home-planos.js?v=2"></script><script src="js/home-depoimentos.js"></script>
+<script src="js/track.js" data-area="site" defer></script><script src="js/home-convite.js" defer></script><script src="js/home-planos.js?v=3"></script><script src="js/home-depoimentos.js"></script>
 <script src="/app/js/redes.js" charset="utf-8"></script>
 </body>
 </html>
