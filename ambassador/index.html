@@ -69,6 +69,25 @@ body:has(#login:not(.hide)) .top{display:none}
 #login .note{color:#a3aab7;font-size:13px}
 #login #open{width:100%;min-height:50px;margin:16px 0 8px;background:transparent;border:1px solid #f5c542;color:#f5c542;font-size:16px}
 #login button:focus-visible{outline:2px solid #f3f4f6;outline-offset:2px;border-radius:999px}
+
+/* BL_V307_AMBASSADOR_LOGIN: Editorial login card + unified sleek buttons */
+body{background:radial-gradient(circle at 50% 24%,rgba(212,173,66,.12),transparent 56%),var(--navy)!important}
+#login{max-width:420px;margin:4vh auto 0;background:var(--navy2);border:1px solid rgba(245,211,108,.32);border-radius:24px;padding:24px 22px 26px;box-shadow:0 20px 50px rgba(0,0,0,.44);animation:ambIn .34s cubic-bezier(.22,1,.36,1)}
+@keyframes ambIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+#login .logo{margin:0 auto 10px}
+#login h1{font-size:22px;text-align:center;margin:4px 0 6px}
+#login .sub{text-align:center;font-size:13.5px;color:var(--mut);margin:0 0 18px}
+#login label{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin:0 0 6px}
+#login .fld{border-radius:14px!important;border:1px solid rgba(255,255,255,.16)!important;background:rgba(7,15,34,.55)!important;min-height:46px;transition:border-color .16s,box-shadow .16s}
+#login .fld:focus-within{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(201,162,58,.22)!important}
+#login .fld input{background:transparent!important;border:0!important;outline:none!important}
+.btn{border-radius:999px!important;border:0!important;background:linear-gradient(180deg,#d8b24c 0%,#c9a13b 100%)!important;color:#171204!important;box-shadow:0 8px 20px rgba(201,162,58,.28),inset 0 1px 0 rgba(255,255,255,.32)!important;transition:transform .13s ease,filter .15s!important}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:scale(.965)!important}
+.btn.g{background:rgba(255,255,255,.07)!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:none!important}
+.card{border-radius:22px!important;border-color:rgba(245,211,108,.26)!important}
+#login .code6 span{border-radius:12px!important}
+#login .code6.focus span{border-color:var(--gold)!important}
 </style>
 </head>
 <body>
@@ -218,5 +237,6 @@ $('sv').onclick=function(){sb.rpc('ambassador_save_payout',{p:{method:ME.currenc
 </script>
 <div data-bl-social></div>
 <script src="/app/js/redes.js" charset="utf-8"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"433bcd8c841247cc8eb4c821e19671e8","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
