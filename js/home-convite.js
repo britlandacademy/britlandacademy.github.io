@@ -46,8 +46,8 @@
 
         [].forEach.call(band.querySelectorAll('.cvl button'), function (b) {
           b.addEventListener('click', function () {
-            var idx = +b.dataset.go, top = tour.offsetTop, tot = tour.offsetHeight - innerHeight;
-            window.scrollTo({ top: RM ? top : top + tot * (idx ? .62 : .12), behavior: RM ? 'auto' : 'smooth' });
+            var alvo = document.getElementById(+b.dataset.go ? 'sE' : 'sU') || tour;
+            window.scrollTo({ top: alvo.getBoundingClientRect().top + scrollY, behavior: RM ? 'auto' : 'smooth' });
           });
         });
 

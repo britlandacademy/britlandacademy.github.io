@@ -40,7 +40,7 @@ var T={
    ['Como faço para cancelar?','Você pode desistir sem custo em até 7 dias corridos (Brasil) ou 14 dias corridos (outros países). Depois disso, no mês a mês, cancela quando quiser. Nos planos de 6 ou 12 meses no cartão, há multa de 20% sobre as mensalidades restantes.'],
    ['Existe cashback?','Sim. Pagando a mensalidade com pelo menos 7 dias de antecedência, você recebe 3% de cashback, desde que não haja outro desconto ativo.']]},
  es:{title:'Elige el plan ideal para tu rutina',subt:'Clases en vivo de 50 minutos con el método directo, con seguimiento individual y acceso completo a la aplicación.',
-  g:['¿Quieres constancia suave?','¿Buscas hablar con confianza en el día a día?','¿Tienes entrevista, examen o mudanza en fecha?'],
+  g:['¿Quieres constancia suave?','¿Buscas hablar con confianza en el día a día?','¿Tienes una entrevista, un examen o una mudanza con fecha fijada?'],
   free:'Todo alumno nuevo hace 2 clases de prueba gratis. El cobro empieza solo en la 3.ª clase.',
   main:'Más elegido',p1:'1 persona',p2:'2 personas',p1s:'La clase es solo tuya',p2s:'Por persona, con un compañero',tq:'¿Prefieres un grupo?',tv:function(n){return n+(n>1?' horarios con plaza':' horario con plaza');},th:'Horarios con plaza (en tu hora)',stg:'Etapa ',tcta:'Pedir una plaza',nper:'Mes a mes',mo:'/mes',best:'Mejor relación calidad-precio',save:'Ahorra ',cta:'Empezar con 2 clases gratis',
   per:{mensal:'Mes a mes',cartao6:'Plan 6 meses con tarjeta',cartao12:'Plan 12 meses con tarjeta',avista6:'Plan semestral',avista12:'Plan anual'},
