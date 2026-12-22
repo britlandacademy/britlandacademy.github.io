@@ -3,18 +3,18 @@
 (function(){
 'use strict';
 var SB='https://isrvmwebubjcvzxkorpf.supabase.co',KEY='sb_publishable_cIRcz6EVh4m_rfv_e5hrEg_1-4Y92FL',NUM='5511914881274';
-var ORDER=['essential','fluency-club','vip-intensive'];
-var FALL={plans:{'essential':{nome:'Essential',BRL:179,EUR:39,xfer:2.1},'fluency-club':{nome:'Fluency Club',BRL:490,EUR:126,xfer:6.1},'vip-intensive':{nome:'VIP Intensive',BRL:1290,EUR:279,xfer:14.1}},
+var ORDER=['fluency-club','vip-intensive'];
+var FALL={plans:{'essential':{nome:'Essential',BRL:239,EUR:55,xfer:3.1},'fluency-club':{nome:'Fluency Club',BRL:760,EUR:159,xfer:9.1,per:['mensal','avista6','avista12']},'vip-intensive':{nome:'VIP Intensive',BRL:1290,EUR:279,xfer:14.1}},
   disc:{cartao6_BRL:6,cartao6_EUR:6,cartao12_BRL:10,cartao12_EUR:10,avista6:12,avista12:15},promo:{until:'2026-12-01T03:00:00Z',cartao6_BRL:20,avista6:30},
   dupla:{BRL:441,EUR:105,xfer:5.1},ref:{disc:10}};
-var D=FALL,FX=null,lang='pt',cur='BRL',basis='',per='avista12',sel='fluency-club',host;
+var D=FALL,FX=null,lang='pt',cur='BRL',basis='',per='mensal',sel='fluency-club',two=true,SEATS=[],tOpen=false,host;
 
 /* ---------- textos (PT, ES, EN) ---------- */
 var T={
  pt:{title:'Escolha o plano ideal para a sua rotina',subt:'Aulas ao vivo de 50 minutos pelo método direto, com acompanhamento individual e acesso completo ao aplicativo.',
   g:['Quer constância leve?','Busca falar com confiança no dia a dia?','Tem entrevista, prova ou mudança marcada?'],
   free:'Todo aluno novo faz 2 aulas de teste grátis. A cobrança começa apenas na 3ª aula.',
-  main:'Mais escolhido',mo:'/mês',best:'Melhor custo-benefício',save:'Economize ',cta:'Começar com 2 aulas grátis',
+  main:'Mais escolhido',p1:'1 pessoa',p2:'2 pessoas',p1s:'A aula é só sua',p2s:'Por pessoa, com um colega',tq:'Prefere uma turma?',tv:function(n){return n+(n>1?' horários com vaga':' horário com vaga');},th:'Horários com vaga (no seu fuso)',stg:'Estágio ',tcta:'Pedir uma vaga',nper:'Mês a mês',mo:'/mês',best:'Melhor custo-benefício',save:'Economize ',cta:'Começar com 2 aulas grátis',
   per:{mensal:'Mês a mês',cartao6:'Plano 6 meses no cartão',cartao12:'Plano 12 meses no cartão',avista6:'Plano semestral',avista12:'Plano anual'},
   span:{cartao6:'em 6 meses',cartao12:'em 12 meses',avista6:'no semestre',avista12:'no ano'},
   note:{mensal:'Sem compromisso, cancele quando quiser',cartao6:'Compromisso de 6 meses, cobrado todo mês no cartão',cartao12:'Compromisso de 12 meses, cobrado todo mês no cartão'},
@@ -31,7 +31,7 @@ var T={
   faqH:'Perguntas frequentes',
   wa:function(n,p){return 'Olá! Quero fazer a semana experimental (2 aulas grátis) no plano '+n+' ('+p+') da Britland Academy.';},
   plans:{'essential':{tag:'Até 4 alunos',sub:'1 aula por semana, ritmo leve',li:['1 aula ao vivo por semana (50 min), em grupo de até 4 alunos do seu nível','1 sessão de conversação em grupo por mês','Acesso completo ao app: lições, áudios, revisão inteligente e progresso'],pace:'1 estágio completo (25 aulas) em cerca de 6 meses'},
-   'fluency-club':{tag:'Até 2 alunos',sub:'2 aulas por semana, para falar com confiança',li:['2 aulas ao vivo por semana (50 min), em dupla de até 2 alunos do seu nível','2 sessões de conversação em grupo por mês','Acesso completo ao app, mais acompanhamento dos seus erros recorrentes'],pace:'1 estágio completo em cerca de 3 meses'},
+   'fluency-club':{tag:'1 ou 2 alunos',sub:'2 aulas por semana, para falar com confiança',li:['2 aulas ao vivo por semana (50 min)','Só você ou com 1 colega do seu nível','2 sessões de conversação em grupo por mês','Acesso completo ao app, mais acompanhamento dos seus erros recorrentes'],pace:'1 estágio completo em cerca de 3 meses'},
    'vip-intensive':{tag:'Individual',sub:'3 aulas por semana, para quem tem prazo',li:['3 aulas particulares por semana (50 min), feitas em torno do seu objetivo','Acesso livre às sessões de conversação em grupo do seu nível','Acesso completo ao app, mais plano por estágio e suporte prioritário'],pace:'1 estágio completo em cerca de 2 meses'}},
   faq:[['O preço pode subir?','Fora de um compromisso, o valor é reajustado a cada 12 meses pelo IPCA (Brasil) ou pelo HICP (Europa e outros países). Nos planos com compromisso, o valor fica congelado até o fim.'],
    ['O que acontece quando o compromisso termina?','O plano continua mês a mês pelo valor de tabela. A escola avisa você 30 dias antes do fim.'],
@@ -42,7 +42,7 @@ var T={
  es:{title:'Elige el plan ideal para tu rutina',subt:'Clases en vivo de 50 minutos con el método directo, con seguimiento individual y acceso completo a la aplicación.',
   g:['¿Quieres constancia suave?','¿Buscas hablar con confianza en el día a día?','¿Tienes entrevista, examen o mudanza en fecha?'],
   free:'Todo alumno nuevo hace 2 clases de prueba gratis. El cobro empieza solo en la 3.ª clase.',
-  main:'Más elegido',mo:'/mes',best:'Mejor relación calidad-precio',save:'Ahorra ',cta:'Empezar con 2 clases gratis',
+  main:'Más elegido',p1:'1 persona',p2:'2 personas',p1s:'La clase es solo tuya',p2s:'Por persona, con un compañero',tq:'¿Prefieres un grupo?',tv:function(n){return n+(n>1?' horarios con plaza':' horario con plaza');},th:'Horarios con plaza (en tu hora)',stg:'Etapa ',tcta:'Pedir una plaza',nper:'Mes a mes',mo:'/mes',best:'Mejor relación calidad-precio',save:'Ahorra ',cta:'Empezar con 2 clases gratis',
   per:{mensal:'Mes a mes',cartao6:'Plan 6 meses con tarjeta',cartao12:'Plan 12 meses con tarjeta',avista6:'Plan semestral',avista12:'Plan anual'},
   span:{cartao6:'en 6 meses',cartao12:'en 12 meses',avista6:'en el semestre',avista12:'en el año'},
   note:{mensal:'Sin permanencia, cancela cuando quieras',cartao6:'Permanencia de 6 meses, cobrado cada mes con tarjeta',cartao12:'Permanencia de 12 meses, cobrado cada mes con tarjeta'},
@@ -59,7 +59,7 @@ var T={
   faqH:'Preguntas frecuentes',
   wa:function(n,p){return '¡Hola! Quiero hacer la semana de prueba (2 clases gratis) en el plan '+n+' ('+p+') de Britland Academy.';},
   plans:{'essential':{tag:'Hasta 4 alumnos',sub:'1 clase por semana, ritmo suave',li:['1 clase en vivo por semana (50 min), grupo reducido de hasta 4 alumnos de tu nivel','1 sesión de conversación en grupo al mes','Acceso completo a la app: lecciones, audios, repaso inteligente y progreso'],pace:'1 etapa completa (25 clases) en unos 6 meses'},
-   'fluency-club':{tag:'Hasta 2 alumnos',sub:'2 clases por semana, para hablar con confianza',li:['2 clases en vivo por semana (50 min), en pareja de hasta 2 alumnos de tu nivel','2 sesiones de conversación en grupo al mes','Acceso completo a la app, más seguimiento de tus errores recurrentes'],pace:'1 etapa completa en unos 3 meses'},
+   'fluency-club':{tag:'1 o 2 alumnos',sub:'2 clases por semana, para hablar con confianza',li:['2 clases en vivo por semana (50 min)','Solo tú o con 1 compañero de tu nivel','2 sesiones de conversación en grupo al mes','Acceso completo a la app, más seguimiento de tus errores recurrentes'],pace:'1 etapa completa en unos 3 meses'},
    'vip-intensive':{tag:'Individual',sub:'3 clases por semana, para quien tiene plazo',li:['3 clases particulares por semana (50 min), centradas en tu objetivo','Acceso libre a las sesiones de conversación de tu nivel','Acceso completo a la app, más un plan por etapa y soporte prioritario'],pace:'1 etapa completa en unos 2 meses'}},
   faq:[['¿Puede subir el precio?','Fuera de un compromiso, el valor se reajusta cada 12 meses según el IPCA (Brasil) o el HICP (Europa y otros países). En los planes con permanencia, el valor queda congelado hasta el final.'],
    ['¿Qué pasa cuando termina el compromiso?','El plan continúa mes a mes al valor de tabla. La escuela te avisa 30 días antes del final.'],
@@ -70,7 +70,7 @@ var T={
  en:{title:'Choose the plan that fits your routine',subt:'Live 50-minute lessons with the direct method, individual follow-up and full access to the app.',
   g:['Want a light, steady pace?','Want to speak with confidence every day?','Have an interview, exam or move coming up?'],
   free:'Every new student gets 2 free trial lessons. Billing starts only at the 3rd lesson.',
-  main:'Most popular',mo:'/month',best:'Best value',save:'Save ',cta:'Start with 2 free lessons',
+  main:'Most popular',p1:'1 person',p2:'2 people',p1s:'The lesson is all yours',p2s:'Per person, with a partner',tq:'Prefer a group?',tv:function(n){return n+(n>1?' open times':' open time');},th:'Open times (your local time)',stg:'Stage ',tcta:'Ask for a place',nper:'Month to month',mo:'/month',best:'Best value',save:'Save ',cta:'Start with 2 free lessons',
   per:{mensal:'Month to month',cartao6:'6-month plan by card',cartao12:'12-month plan by card',avista6:'6-month plan',avista12:'Annual plan'},
   span:{cartao6:'over 6 months',cartao12:'over 12 months',avista6:'over the semester',avista12:'over the year'},
   note:{mensal:'No commitment, cancel any time',cartao6:'6-month commitment, charged monthly by card',cartao12:'12-month commitment, charged monthly by card'},
@@ -87,7 +87,7 @@ var T={
   faqH:'Frequently asked questions',
   wa:function(n,p){return 'Hello! I would like to start the trial week (2 free lessons) on the '+n+' plan ('+p+') at Britland Academy.';},
   plans:{'essential':{tag:'Up to 4 students',sub:'1 lesson per week, light pace',li:['1 live lesson per week (50 min), in a group of up to 4 students at your level','1 group conversation session per month','Full app access: lessons, audio, smart review and progress'],pace:'1 full stage (25 lessons) in about 6 months'},
-   'fluency-club':{tag:'Up to 2 students',sub:'2 lessons per week, to speak with confidence',li:['2 live lessons per week (50 min), in a pair of up to 2 students at your level','2 group conversation sessions per month','Full app access, plus follow-up on your recurring mistakes'],pace:'1 full stage in about 3 months'},
+   'fluency-club':{tag:'1 or 2 students',sub:'2 lessons per week, to speak with confidence',li:['2 live lessons per week (50 min)','On your own or with 1 partner at your level','2 group conversation sessions per month','Full app access, plus follow-up on your recurring mistakes'],pace:'1 full stage in about 3 months'},
    'vip-intensive':{tag:'One-to-one',sub:'3 lessons per week, for those with a deadline',li:['3 private lessons per week (50 min), built around your goal','Free access to the group conversation sessions at your level','Full app access, plus a plan per stage and priority support'],pace:'1 full stage in about 2 months'}},
   faq:[['Can the price go up?','Outside a commitment, the fee is adjusted every 12 months by the IPCA (Brazil) or the HICP (Europe and other countries). On plans with a commitment, the fee stays frozen until the end.'],
    ['What happens when the commitment ends?','The plan continues month to month at the list price. The school lets you know 30 days before the end.'],
@@ -186,10 +186,10 @@ function render(){
   host.append(el('div',{class:'hp-row hp-ctl'},[ls,cs]));
 
   /* guia: tres botoes que escolhem o plano */
-  var gk=['essential','fluency-club','vip-intensive'];
+  var gk=ORDER;
   {
     var gw=el('div',{class:'hp-guide'});
-    gk.forEach(function(k,i){var b=el('button',{type:'button','aria-pressed':sel===k?'true':'false'},[el('small',{},L.g[i]),el('b',{},D.plans[k].nome)]);
+    gk.forEach(function(k,i){var b=el('button',{type:'button','aria-pressed':sel===k?'true':'false'},[el('small',{},L.g[i+1]),el('b',{},D.plans[k].nome)]);
       b.addEventListener('click',function(){sel=k;render();});gw.append(b);});
     host.append(gw);}
   host.append(el('p',{class:'note hp-n'},L.free));
@@ -207,23 +207,35 @@ function render(){
   var g=el('div',{class:'plans'}),ok=false;
   gk.forEach(function(k){
     var p=D.plans[k],X=L.plans[k];if(!p)return;
-    var bf=base(k,pp.card);if(bf==null)return;ok=true;
-    var val=r2(bf*(1-pp.off/100)),ref=base(k,true),sv=(ref-val)*(pp.fid||pp.mo);
+    /* Fluency em 2 pessoas: preco fixo, mes a mes; o de 1 pessoa so tem desconto nas formas da tabela (campo per) */
+    var F=k==='fluency-club',duo=F&&two&&duplaVal(true)!=null,fix=duo||(Array.isArray(p.per)&&p.per.indexOf(per)<0),qp=fix?P[0]:pp;
+    var bf=duo?duplaVal(true):base(k,qp.card);if(bf==null)return;ok=true;
+    var val=r2(bf*(1-qp.off/100)),ref=duo?bf:base(k,true),sv=(ref-val)*(qp.fid||qp.mo);
     var c=el('div',{class:'pcard'+(k==='fluency-club'?' vip':'')+(sel===k?' hp-on':'')});
     if(k==='fluency-club')c.append(el('span',{class:'badge'},L.main));
     c.append(el('h3',{},p.nome),el('div',{class:'pr'},[money(val),el('small',{},' '+L.mo)]),
       el('div',{class:'per'},val<ref-0.004?[el('s',{},money(ref)),' ',X.tag]:X.tag),
-      el('div',{class:'per hp-sv'},sv>0.004?L.save+money(sv)+' '+(L.span[per]||''):''),
+      el('div',{class:'per hp-sv'},sv>0.004?L.save+money(sv)+' '+(L.span[per]||''):fix&&per!=='mensal'?L.nper:''),
       el('div',{class:'per',style:'margin-top:4px'},X.sub),
       el('ul',{},X.li.map(function(x){return el('li',{},x);})),
       el('div',{class:'per'},X.pace));
+    if(F&&duplaVal(true)!=null){var q2=el('div',{class:'hp-q2',role:'group'});[[false,L.p1,L.p1s,base(k,true)],[true,L.p2,L.p2s,duplaVal(true)]].forEach(function(x){var b=el('button',{type:'button','aria-pressed':two===x[0]?'true':'false'},[el('b',{},x[1]),el('span',{},money(x[3])),el('small',{},x[2])]);b.addEventListener('click',function(){two=x[0];render();});q2.append(b);});c.append(q2);}
     if(per==='mensal'&&cur==='EUR'&&ref-bf>0.004)c.append(el('div',{class:'per hp-sv'},L.xs+pc1(Math.round((ref-bf)/ref*1000)/10)+L.xs2));
-    var rc=getRef(),wm=L.wa(p.nome,L.per[per]);
+    var rc=getRef(),wm=L.wa(p.nome+(F?', '+(two?L.p2:L.p1):''),L.per[qp.k]);
     if(rc)wm+=(lang==='en'?' (referral code: '+rc+')':lang==='es'?' (código de invitación: '+rc+')':' (código de convite: '+rc+')');
     c.append(el('a',{class:'cta wa'+(k==='fluency-club'?'':' ghost'),href:'https://wa.me/'+NUM+'?text='+encodeURIComponent(wm),target:'_blank',rel:'noopener'},L.cta));
     g.append(c);});
   host.append(g);
   if(!ok)return;
+  /* Essential: so aparece quando ha turma com vaga; mostra dia, hora e nivel, nunca quem esta na turma */
+  var ep=D.plans.essential,eb=ep?base('essential',true):null;
+  if(ep&&eb!=null&&SEATS.length){var tw=el('div',{class:'hp-tq'}),tb=el('button',{type:'button','aria-expanded':tOpen?'true':'false'},el('span',{},[el('b',{},L.tq),el('small',{},ep.nome+' · '+money(eb)+L.mo+' · '+L.tv(SEATS.length))]));
+    tb.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
+    tb.addEventListener('click',function(){tOpen=!tOpen;render();});tw.append(tb);
+    if(tOpen){tw.append(el('p',{},L.plans.essential.li[0]+'. '+L.th+':'));var bs={};SEATS.forEach(function(x){(bs[x.stage||0]=bs[x.stage||0]||[]).push(x);});
+      Object.keys(bs).forEach(function(st){tw.append(el('p',{},[el('b',{},+st?L.stg+st+': ':''),bs[st].map(function(x){return new Date(x.at).toLocaleString(lang==='pt'?'pt-BR':lang==='es'?'es':'en-GB',{weekday:'long',hour:'2-digit',minute:'2-digit'});}).join(' · ')]));});
+      tw.append(el('a',{class:'cta wa ghost',href:'https://wa.me/'+NUM+'?text='+encodeURIComponent(L.wa(ep.nome,L.per.mensal)),target:'_blank',rel:'noopener'},L.tcta));}
+    host.append(tw);}
   var nn=pp.card?L.note[per]:(L.once+(cur==='BRL'?L.via.BRL:cur==='EUR'?L.via.EUR:L.via.X));
   host.append(el('p',{class:'note hp-n'},nn+'. '+L.nostack));
   if(LOCALS[cur])host.append(el('p',{class:'note hp-n'},L.loc((LN[lang]&&LN[lang][cur])||LOCALS[cur][1])));
@@ -248,6 +260,8 @@ function start(){host=document.getElementById('planbox');if(!host)return;
   render();
   fetch(SB+'/rest/v1/pricing?id=eq.1&select=data',{headers:{apikey:KEY,Authorization:'Bearer '+KEY}}).then(function(r){return r.ok?r.json():null;})
     .then(function(j){if(j&&j[0]&&j[0].data&&j[0].data.plans){D=j[0].data;if(!D.dupla)D.dupla=FALL.dupla;render();}}).catch(function(){});
+  fetch(SB+'/rest/v1/rpc/essential_slots',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok?r.json():null;})
+    .then(function(a){if(Array.isArray(a)&&a.length){SEATS=a;render();}}).catch(function(){});
   fetch(SB+'/rest/v1/rpc/intl_fx',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok?r.json():null;})
     .then(function(a){if(!a)return;var m={EUR:1};a.forEach(function(x){m[x.cur]=+x.per_eur;});if(m.USD&&m.BRL){FX=m;render();}}).catch(function(){});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
